@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt — Velvet Terminal</title>
+<meta name="description" content="Umów konsultację — opowiedz nam o swoim biznesie, odpowiemy w ciągu 24 godzin.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a href="index.html" class="logo">VELVET <span>TERMINAL</span></a>
+  <button class="menu-toggle" aria-label="Menu">☰</button>
+  <nav class="main-nav">
+    <a href="index.html">Strona główna</a>
+    <a href="uslugi.html">Usługi</a>
+    <a href="branze.html">Branże</a>
+    <a href="o-nas.html">O nas</a>
+    <a href="kontakt.html" class="active">Kontakt</a>
+    <a href="kontakt.html" class="btn btn-primary btn-small nav-cta-mobile">Umów konsultację</a>
+  </nav>
+  <a href="kontakt.html" class="btn btn-primary btn-small nav-cta">Umów konsultację</a>
+</header>
+
+<section class="page-hero">
+  <div class="eyebrow">Kontakt</div>
+  <h1>Umów konsultację</h1>
+  <p>Opowiedz nam o swoim biznesie — odpowiemy w ciągu 24 godzin z propozycją rozwiązania.</p>
+</section>
+
+<section class="contact-grid">
+  <div>
+    <form id="contact-form">
+      <div class="form-row">
+        <div>
+          <label for="name">Imię i nazwisko</label>
+          <input type="text" id="name" name="name" placeholder="Jan Kowalski" required>
+        </div>
+        <div>
+          <label for="venue">Nazwa lokalu</label>
+          <input type="text" id="venue" name="venue" placeholder="Nazwa klubu / firmy" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div>
+          <label for="phone">Telefon</label>
+          <input type="tel" id="phone" name="phone" placeholder="+48 600 000 000" required>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="jan@lokal.pl" required>
+        </div>
+      </div>
+      <div>
+        <label for="message">Wiadomość</label>
+        <textarea id="message" name="message" rows="5" placeholder="Opowiedz nam krótko o swoim biznesie"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="align-self:flex-start">Wyślij zgłoszenie</button>
+    </form>
+
+    <div id="form-success" class="success-box">
+      <div class="title">Dziękujemy!</div>
+      <p>Otrzymaliśmy Twoje zgłoszenie. Odezwiemy się w ciągu 24 godzin z propozycją rozwiązania dla Twojego biznesu.</p>
+    </div>
+  </div>
+
+  <div>
+    <div class="info-box">
+      <div class="box-title">DANE KONTAKTOWE</div>
+      <div class="rows">
+        <div><span class="label">Telefon</span>+48 22 100 20 30</div>
+        <div><span class="label">Email</span>kontakt@velvetterminal.pl</div>
+        <div><span class="label">Godziny pracy biura</span>Pon–Pt, 9:00–18:00 · wsparcie techniczne 24/7</div>
+      </div>
+    </div>
+    <div class="image-slot">Zdjęcie biura / siedziby</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">VELVET <span>TERMINAL</span></div>
+      <p>Terminale płatnicze dla branż wysokiego ryzyka. Zaczynamy od klubów nocnych — rozwijamy się dalej.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Strona</div>
+      <div class="footer-links">
+        <a href="index.html">Strona główna</a>
+        <a href="uslugi.html">Usługi</a>
+        <a href="branze.html">Branże</a>
+        <a href="o-nas.html">O nas</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Kontakt</div>
+      <div class="footer-contact">
+        <span>+48 22 100 20 30</span>
+        <span>kontakt@velvetterminal.pl</span>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Zgodność</div>
+      <div class="footer-contact">
+        <span>PCI DSS Level 1</span>
+        <span>Regulamin</span>
+        <span>Polityka prywatności</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Velvet Terminal. Wszelkie prawa zastrzeżone.</span>
+    <span>Warszawa, Polska</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
