@@ -3,95 +3,190 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>O nas — Velvet Terminal</title>
-<meta name="description" content="Płatności bez wykluczenia — budujemy infrastrukturę płatniczą dla branż, które inni wolą omijać.">
+<title>O nas — [NAZWA]</title>
+<meta name="description" content="Budujemy infrastrukturę płatniczą dla branż pomijanych przez sektor bankowy. Konkurencyjne stawki prowizji i wsparcie klienta jako część usługi.">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <header class="site-header">
-  <a href="index.html" class="logo">VELVET <span>TERMINAL</span></a>
-  <button class="menu-toggle" aria-label="Menu">☰</button>
-  <nav class="main-nav">
+  <a href="index.html" class="logo"><span class="ph">[NAZWA]</span></a>
+  <button class="menu-toggle" aria-label="Menu" aria-controls="main-nav">☰</button>
+  <nav class="main-nav" id="main-nav">
     <a href="index.html">Strona główna</a>
     <a href="uslugi.html">Usługi</a>
     <a href="branze.html">Branże</a>
     <a href="o-nas.html" class="active">O nas</a>
     <a href="kontakt.html">Kontakt</a>
-    <a href="kontakt.html" class="btn btn-primary btn-small nav-cta-mobile">Umów konsultację</a>
+    <a href="kontakt.html" class="btn btn-primary btn-sm nav-cta-mobile">Umów konsultację</a>
   </nav>
-  <a href="kontakt.html" class="btn btn-primary btn-small nav-cta">Umów konsultację</a>
+  <a href="kontakt.html" class="btn btn-primary btn-sm nav-cta">Umów konsultację</a>
 </header>
 
 <section class="page-hero">
   <div class="eyebrow">O nas</div>
-  <h1>Płatności bez wykluczenia.</h1>
-  <p>Powstaliśmy, bo zauważyliśmy prostą nierówność: firmy działające legalnie, ale uznawane za „trudne”, zbyt często zostają bez dostępu do podstawowych narzędzi płatniczych lub z wysoką prowizją. Zmieniamy to.</p>
+  <h1>Płatności bez wykluczenia</h1>
+  <p class="lead">
+    Powstaliśmy w odpowiedzi na wyraźną lukę rynkową: przedsiębiorstwa działające
+    w pełni legalnie, lecz klasyfikowane przez instytucje finansowe jako trudne,
+    pozostają bez dostępu do podstawowych narzędzi płatniczych albo otrzymują
+    ofertę na warunkach znacznie odbiegających od rynkowych. Zmieniamy ten stan rzeczy.
+  </p>
 </section>
 
 <section class="mission">
-  <div class="eyebrow" style="margin-bottom:0">Nasza misja</div>
-  <p>Wierzymy, że dostęp do prostego, niezawodnego terminala płatniczego nie powinien zależeć od tego, jak bardzo konserwatywny jest Twój bank. Budujemy infrastrukturę płatniczą dla branż, które inni wolą omijać.</p>
+  <div class="eyebrow">Nasza misja</div>
+  <p>
+    Dostęp do niezawodnego terminala płatniczego i uczciwej stawki prowizji
+    nie powinien zależeć od tego, jak konserwatywną politykę ryzyka prowadzi
+    Twój bank. Budujemy infrastrukturę płatniczą dla branż, które inni pomijają —
+    i traktujemy wsparcie klienta jako integralną część usługi, nie dodatek do umowy.
+  </p>
 </section>
 
-<section class="section-tight">
-  <div class="grid-cards">
-    <div class="card"><div class="n">01</div><div class="title">Dyskrecja</div><div class="desc">Rozumiemy, że Twój biznes nie potrzebuje rozgłosu — tylko rozwiązania, które działa.</div></div>
-    <div class="card"><div class="n">02</div><div class="title">Szybkość</div><div class="desc">Krótkie procesy decyzyjne i wdrożenie liczone w dniach, nie miesiącach.</div></div>
-    <div class="card"><div class="n">03</div><div class="title">Zgodność</div><div class="desc">Każde wdrożenie spełnia standardy bezpieczeństwa i regulacje finansowe.</div></div>
-    <div class="card"><div class="n">04</div><div class="title">Partnerstwo</div><div class="desc">Zostajemy z Tobą po podpisaniu umowy — wsparcie jest częścią usługi.</div></div>
+<!-- WARTOŚCI -->
+<section class="section section--bottom">
+  <div class="section-intro">
+    <div class="eyebrow">Jak pracujemy</div>
+    <h2>Cztery zasady, których się trzymamy</h2>
+  </div>
+  <div class="grid grid-4">
+    <div class="cell">
+      <div class="n">01</div>
+      <div class="cell-title">Dyskrecja</div>
+      <div class="cell-desc">
+        Rozumiemy, że Twoja działalność nie potrzebuje rozgłosu. Nie publikujemy
+        listy klientów ani nie wykorzystujemy nazw lokali w materiałach marketingowych.
+      </div>
+    </div>
+    <div class="cell">
+      <div class="n">02</div>
+      <div class="cell-title">Przewidywalność</div>
+      <div class="cell-desc">
+        Warunki finansowe ustalamy przed podpisaniem umowy i nie zmieniamy ich
+        jednostronnie w trakcie współpracy.
+      </div>
+    </div>
+    <div class="cell">
+      <div class="n">03</div>
+      <div class="cell-title">Zgodność</div>
+      <div class="cell-desc">
+        Każde wdrożenie realizujemy zgodnie ze standardem PCI DSS oraz
+        obowiązującymi regulacjami sektora finansowego.
+      </div>
+    </div>
+    <div class="cell">
+      <div class="n">04</div>
+      <div class="cell-title">Partnerstwo</div>
+      <div class="cell-desc">
+        Nasza rola nie kończy się na podpisaniu umowy. Dedykowany opiekun
+        i wsparcie 24/7 są częścią usługi, a nie płatnym rozszerzeniem.
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="section-tight">
-  <div class="stats-grid">
-    <div class="stat"><div class="value">Kluby nocne</div><div class="label">Nasza specjalizacja</div></div>
-    <div class="stat"><div class="value">24/7</div><div class="label">Dostępność wsparcia</div></div>
-    <div class="stat"><div class="value">PCI DSS</div><div class="label">Standard bezpieczeństwa</div></div>
-    <div class="stat"><div class="value">0 zł</div><div class="label">Ukrytych opłat</div></div>
+<!-- STATYSTYKI -->
+<section class="section section--bottom">
+  <div class="stats stats-4">
+    <div class="stat">
+      <div class="value">od <span class="accent"><span class="ph">[X,XX]</span>%</span></div>
+      <div class="label">Prowizja od transakcji</div>
+    </div>
+    <div class="stat">
+      <div class="value"><span class="accent">24/7</span></div>
+      <div class="label">Dostępność wsparcia</div>
+    </div>
+    <div class="stat">
+      <div class="value">PCI&nbsp;DSS</div>
+      <div class="label">Standard bezpieczeństwa</div>
+    </div>
+    <div class="stat">
+      <div class="value">0 zł</div>
+      <div class="label">Opłat ukrytych w umowie</div>
+    </div>
   </div>
 </section>
 
-<section class="cta-section">
-  <h2>Porozmawiajmy o Twoim biznesie</h2>
-  <a href="kontakt.html" class="btn btn-primary">Umów konsultację</a>
+<!-- WSPARCIE -->
+<section class="support">
+  <div class="support-inner">
+    <div>
+      <div class="badge badge-teal">Wsparcie klienta</div>
+      <h2>Obsługa, która nie kończy się na wdrożeniu</h2>
+      <p class="body-text">
+        W naszym modelu współpracy opiekun klienta jest przypisany na stałe —
+        zna warunki Twojej umowy, historię zgłoszeń i specyfikę lokalu. Nie musisz
+        za każdym razem tłumaczyć sprawy od początku ani przechodzić przez
+        wielopoziomowe menu automatycznej infolinii.
+      </p>
+      <ul class="check-list">
+        <li><strong>Stały opiekun klienta</strong> — kontakt bezpośredni, bez przekierowań</li>
+        <li><strong>Linia serwisowa 24/7</strong> — również w noce, weekendy i święta</li>
+        <li><strong>Terminal zastępczy</strong> — wysyłany na czas naprawy urządzenia</li>
+        <li><strong>Okresowy przegląd warunków</strong> — renegocjacja stawki wraz ze wzrostem obrotu</li>
+      </ul>
+    </div>
+    <div class="split-media">
+      <div class="image-slot">Zdjęcie zespołu / biura</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Porozmawiajmy o Twojej działalności</h2>
+  <p>
+    Wystarczy krótka rozmowa, aby ocenić możliwość obsługi i przedstawić
+    wstępne warunki. Konsultacja jest bezpłatna i nie zobowiązuje do niczego.
+  </p>
+  <div class="cta-actions">
+    <a href="kontakt.html" class="btn btn-primary">Umów bezpłatną konsultację</a>
+    <a href="uslugi.html" class="btn btn-outline">Zobacz zakres usługi</a>
+  </div>
+  <div class="cta-meta">Odpowiadamy w ciągu 24 godzin w dni robocze.</div>
 </section>
 
 <footer>
-  <div class="footer-grid">
-    <div>
-      <div class="footer-brand">VELVET <span>TERMINAL</span></div>
-      <p>Terminale płatnicze dla branż wysokiego ryzyka. Zaczynamy od klubów nocnych — rozwijamy się dalej.</p>
-    </div>
-    <div>
-      <div class="footer-col-title">Strona</div>
-      <div class="footer-links">
-        <a href="index.html">Strona główna</a>
-        <a href="uslugi.html">Usługi</a>
-        <a href="branze.html">Branże</a>
-        <a href="o-nas.html">O nas</a>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="ph">[NAZWA]</span></div>
+        <p class="footer-about">
+          Terminale płatnicze i obsługa transakcji dla branż wysokiego ryzyka.
+          Konkurencyjne stawki prowizji i wsparcie techniczne 24/7.
+        </p>
+      </div>
+      <div>
+        <div class="footer-col-title">Strona</div>
+        <div class="footer-list">
+          <a href="index.html">Strona główna</a>
+          <a href="uslugi.html">Usługi</a>
+          <a href="branze.html">Branże</a>
+          <a href="o-nas.html">O nas</a>
+          <a href="kontakt.html">Kontakt</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Kontakt</div>
+        <div class="footer-list">
+          <span class="ph">+48 XXX XXX XXX</span>
+          <span class="ph">kontakt@[domena].pl</span>
+          <a href="kontakt.html">Formularz kontaktowy →</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Zgodność</div>
+        <div class="footer-list">
+          <span>PCI DSS Level 1</span>
+          <span>Regulamin</span>
+          <span>Polityka prywatności</span>
+        </div>
       </div>
     </div>
-    <div>
-      <div class="footer-col-title">Kontakt</div>
-      <div class="footer-contact">
-        <span>+48 22 100 20 30</span>
-        <span>kontakt@velvetterminal.pl</span>
-        <a href="kontakt.html" style="color:var(--gold)">Formularz kontaktowy →</a>
-      </div>
+    <div class="footer-bottom">
+      <span>© 2026 <span class="ph">[NAZWA]</span>. Wszelkie prawa zastrzeżone.</span>
+      <span class="ph">[Miasto]</span>
     </div>
-    <div>
-      <div class="footer-col-title">Zgodność</div>
-      <div class="footer-contact">
-        <span>PCI DSS Level 1</span>
-        <span>Regulamin</span>
-        <span>Polityka prywatności</span>
-      </div>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 Velvet Terminal. Wszelkie prawa zastrzeżone.</span>
-    <span>Warszawa, Polska</span>
   </div>
 </footer>
 

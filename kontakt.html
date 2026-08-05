@@ -3,115 +3,189 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kontakt — Velvet Terminal</title>
-<meta name="description" content="Umów konsultację — opowiedz nam o swoim biznesie, odpowiemy w ciągu 24 godzin.">
+<title>Kontakt — [NAZWA]</title>
+<meta name="description" content="Umów bezpłatną konsultację. Przedstawimy indywidualną stawkę prowizji i termin wdrożenia terminala. Odpowiadamy w ciągu 24 godzin.">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <header class="site-header">
-  <a href="index.html" class="logo">VELVET <span>TERMINAL</span></a>
-  <button class="menu-toggle" aria-label="Menu">☰</button>
-  <nav class="main-nav">
+  <a href="index.html" class="logo"><span class="ph">[NAZWA]</span></a>
+  <button class="menu-toggle" aria-label="Menu" aria-controls="main-nav">☰</button>
+  <nav class="main-nav" id="main-nav">
     <a href="index.html">Strona główna</a>
     <a href="uslugi.html">Usługi</a>
     <a href="branze.html">Branże</a>
     <a href="o-nas.html">O nas</a>
     <a href="kontakt.html" class="active">Kontakt</a>
-    <a href="kontakt.html" class="btn btn-primary btn-small nav-cta-mobile">Umów konsultację</a>
+    <a href="kontakt.html" class="btn btn-primary btn-sm nav-cta-mobile">Umów konsultację</a>
   </nav>
-  <a href="kontakt.html" class="btn btn-primary btn-small nav-cta">Umów konsultację</a>
+  <a href="kontakt.html" class="btn btn-primary btn-sm nav-cta">Umów konsultację</a>
 </header>
 
 <section class="page-hero">
   <div class="eyebrow">Kontakt</div>
-  <h1>Umów konsultację</h1>
-  <p>Opowiedz nam o swoim biznesie — odpowiemy w ciągu 24 godzin z propozycją rozwiązania.</p>
+  <h1>Umów bezpłatną konsultację</h1>
+  <p class="lead">
+    Opisz krótko profil swojej działalności — przygotujemy indywidualną kalkulację
+    stawki prowizji oraz proponowany termin wdrożenia. Odpowiadamy w ciągu
+    24 godzin w dni robocze. Konsultacja nie zobowiązuje do podpisania umowy.
+  </p>
 </section>
 
-<section class="contact-grid">
+<section class="contact">
   <div>
-    <form id="contact-form">
+    <form id="contact-form" novalidate>
       <div class="form-row">
-        <div>
+        <div class="field">
           <label for="name">Imię i nazwisko</label>
-          <input type="text" id="name" name="name" placeholder="Jan Kowalski" required>
+          <input type="text" id="name" name="name" placeholder="Jan Kowalski" autocomplete="name" required>
         </div>
-        <div>
-          <label for="venue">Nazwa lokalu</label>
-          <input type="text" id="venue" name="venue" placeholder="Nazwa klubu / firmy" required>
+        <div class="field">
+          <label for="company">Nazwa firmy lub lokalu</label>
+          <input type="text" id="company" name="company" placeholder="Nazwa działalności" autocomplete="organization" required>
         </div>
       </div>
+
       <div class="form-row">
-        <div>
+        <div class="field">
           <label for="phone">Telefon</label>
-          <input type="tel" id="phone" name="phone" placeholder="+48 600 000 000" required>
+          <input type="tel" id="phone" name="phone" placeholder="+48 600 000 000" autocomplete="tel" required>
         </div>
-        <div>
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" placeholder="jan@lokal.pl" required>
+        <div class="field">
+          <label for="email">Adres e-mail</label>
+          <input type="email" id="email" name="email" placeholder="jan@twojafirma.pl" autocomplete="email" required>
         </div>
       </div>
-      <div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="industry">Branża</label>
+          <select id="industry" name="industry">
+            <option value="">Wybierz z listy</option>
+            <option>Klub nocny / lokal rozrywkowy</option>
+            <option>Kasyno lub salon gier</option>
+            <option>Kantor kryptowalut</option>
+            <option>Sklep nocny / alkoholowy</option>
+            <option>Branża CBD i suplementów</option>
+            <option>Eventy i festiwale</option>
+            <option>Inna — opiszę w wiadomości</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="turnover">Szacowany miesięczny obrót</label>
+          <select id="turnover" name="turnover">
+            <option value="">Wybierz z listy</option>
+            <option>do 50 000 zł</option>
+            <option>50 000 – 200 000 zł</option>
+            <option>200 000 – 500 000 zł</option>
+            <option>powyżej 500 000 zł</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
         <label for="message">Wiadomość</label>
-        <textarea id="message" name="message" rows="5" placeholder="Opowiedz nam krótko o swoim biznesie"></textarea>
+        <textarea id="message" name="message" rows="5"
+          placeholder="Opisz krótko profil działalności, liczbę lokali oraz obecnie stosowane rozwiązanie płatnicze."></textarea>
       </div>
-      <button type="submit" class="btn btn-primary" style="align-self:flex-start">Wyślij zgłoszenie</button>
+
+      <p class="form-consent">
+        Przesyłając zgłoszenie, zgadzasz się na kontakt w sprawie przedstawienia oferty.
+        Danych nie przekazujemy podmiotom trzecim.
+      </p>
+
+      <button type="submit" class="btn btn-primary form-submit">Wyślij zgłoszenie</button>
     </form>
 
-    <div id="form-success" class="success-box">
-      <div class="title">Dziękujemy!</div>
-      <p>Otrzymaliśmy Twoje zgłoszenie. Odezwiemy się w ciągu 24 godzin z propozycją rozwiązania dla Twojego biznesu.</p>
+    <div id="form-success" class="success-box" role="status">
+      <div class="title">Dziękujemy za zgłoszenie</div>
+      <p>
+        Wiadomość została przyjęta. Skontaktujemy się w ciągu 24 godzin w dni robocze
+        z propozycją warunków dopasowaną do profilu Twojej działalności.
+      </p>
     </div>
   </div>
 
   <div>
     <div class="info-box">
-      <div class="box-title">DANE KONTAKTOWE</div>
-      <div class="rows">
-        <div><span class="label">Telefon</span>+48 22 100 20 30</div>
-        <div><span class="label">Email</span>kontakt@velvetterminal.pl</div>
-        <div><span class="label">Godziny pracy biura</span>Pon–Pt, 9:00–18:00 · wsparcie techniczne 24/7</div>
+      <div class="box-title">Dane kontaktowe</div>
+      <div class="info-rows">
+        <div><span class="k">Telefon</span><span class="ph">+48 XXX XXX XXX</span></div>
+        <div><span class="k">Adres e-mail</span><span class="ph">kontakt@[domena].pl</span></div>
+        <div><span class="k">Godziny pracy biura</span>Poniedziałek – piątek, 9:00–18:00</div>
+        <div><span class="k">Wsparcie techniczne</span>Całodobowo, 7 dni w tygodniu</div>
+        <div><span class="k">Siedziba</span><span class="ph">[Adres — do uzupełnienia]</span></div>
       </div>
     </div>
+
+    <div class="info-box">
+      <div class="box-title">Co się dzieje po zgłoszeniu</div>
+      <ul class="check-list">
+        <li><strong>Kontakt w ciągu 24 godzin</strong> — telefonicznie lub e-mailem, zgodnie z preferencją</li>
+        <li><strong>Krótka analiza profilu</strong> — ustalamy obrót, liczbę lokali i strukturę płatności</li>
+        <li><strong>Pisemna oferta</strong> — konkretna stawka prowizji i termin wdrożenia</li>
+        <li><strong>Bez zobowiązań</strong> — decyzję podejmujesz po zapoznaniu się z warunkami</li>
+      </ul>
+    </div>
+
     <div class="image-slot">Zdjęcie biura / siedziby</div>
   </div>
 </section>
 
-<footer>
-  <div class="footer-grid">
-    <div>
-      <div class="footer-brand">VELVET <span>TERMINAL</span></div>
-      <p>Terminale płatnicze dla branż wysokiego ryzyka. Zaczynamy od klubów nocnych — rozwijamy się dalej.</p>
-    </div>
-    <div>
-      <div class="footer-col-title">Strona</div>
-      <div class="footer-links">
-        <a href="index.html">Strona główna</a>
-        <a href="uslugi.html">Usługi</a>
-        <a href="branze.html">Branże</a>
-        <a href="o-nas.html">O nas</a>
-      </div>
-    </div>
-    <div>
-      <div class="footer-col-title">Kontakt</div>
-      <div class="footer-contact">
-        <span>+48 22 100 20 30</span>
-        <span>kontakt@velvetterminal.pl</span>
-      </div>
-    </div>
-    <div>
-      <div class="footer-col-title">Zgodność</div>
-      <div class="footer-contact">
-        <span>PCI DSS Level 1</span>
-        <span>Regulamin</span>
-        <span>Polityka prywatności</span>
-      </div>
-    </div>
+<section class="cta">
+  <h2>Wolisz porozmawiać od razu?</h2>
+  <p>
+    Zadzwoń w godzinach pracy biura — omówimy Twoją sytuację i wstępne warunki
+    współpracy podczas jednej rozmowy.
+  </p>
+  <div class="cta-actions">
+    <a href="uslugi.html" class="btn btn-outline">Zobacz zakres usługi</a>
   </div>
-  <div class="footer-bottom">
-    <span>© 2026 Velvet Terminal. Wszelkie prawa zastrzeżone.</span>
-    <span>Warszawa, Polska</span>
+  <div class="cta-meta">Telefon: <span class="ph">+48 XXX XXX XXX</span> · Poniedziałek – piątek, 9:00–18:00</div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="ph">[NAZWA]</span></div>
+        <p class="footer-about">
+          Terminale płatnicze i obsługa transakcji dla branż wysokiego ryzyka.
+          Konkurencyjne stawki prowizji i wsparcie techniczne 24/7.
+        </p>
+      </div>
+      <div>
+        <div class="footer-col-title">Strona</div>
+        <div class="footer-list">
+          <a href="index.html">Strona główna</a>
+          <a href="uslugi.html">Usługi</a>
+          <a href="branze.html">Branże</a>
+          <a href="o-nas.html">O nas</a>
+          <a href="kontakt.html">Kontakt</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Kontakt</div>
+        <div class="footer-list">
+          <span class="ph">+48 XXX XXX XXX</span>
+          <span class="ph">kontakt@[domena].pl</span>
+          <a href="kontakt.html">Formularz kontaktowy →</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Zgodność</div>
+        <div class="footer-list">
+          <span>PCI DSS Level 1</span>
+          <span>Regulamin</span>
+          <span>Polityka prywatności</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 <span class="ph">[NAZWA]</span>. Wszelkie prawa zastrzeżone.</span>
+      <span class="ph">[Miasto]</span>
+    </div>
   </div>
 </footer>
 

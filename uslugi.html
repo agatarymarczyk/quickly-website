@@ -3,92 +3,194 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Usługi — Velvet Terminal</title>
-<meta name="description" content="Terminal płatniczy stacjonarny dla klubów nocnych i branż wysokiego ryzyka.">
+<title>Usługi — [NAZWA]</title>
+<meta name="description" content="Terminal płatniczy stacjonarny dla branż wysokiego ryzyka: wdrożenie, integracja z systemem sprzedaży, konkurencyjna prowizja i wsparcie 24/7.">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <header class="site-header">
-  <a href="index.html" class="logo">VELVET <span>TERMINAL</span></a>
-  <button class="menu-toggle" aria-label="Menu">☰</button>
-  <nav class="main-nav">
+  <a href="index.html" class="logo"><span class="ph">[NAZWA]</span></a>
+  <button class="menu-toggle" aria-label="Menu" aria-controls="main-nav">☰</button>
+  <nav class="main-nav" id="main-nav">
     <a href="index.html">Strona główna</a>
     <a href="uslugi.html" class="active">Usługi</a>
     <a href="branze.html">Branże</a>
     <a href="o-nas.html">O nas</a>
     <a href="kontakt.html">Kontakt</a>
-    <a href="kontakt.html" class="btn btn-primary btn-small nav-cta-mobile">Umów konsultację</a>
+    <a href="kontakt.html" class="btn btn-primary btn-sm nav-cta-mobile">Umów konsultację</a>
   </nav>
-  <a href="kontakt.html" class="btn btn-primary btn-small nav-cta">Umów konsultację</a>
+  <a href="kontakt.html" class="btn btn-primary btn-sm nav-cta">Umów konsultację</a>
 </header>
 
 <section class="page-hero">
   <div class="eyebrow">Nasza usługa</div>
   <h1>Terminal płatniczy stacjonarny</h1>
+  <p class="lead">
+    Kompletna obsługa płatności kartą w Twoim lokalu — od doboru urządzenia
+    i negocjacji stawki prowizji, przez wdrożenie na miejscu, aż po stały
+    serwis techniczny dostępny całą dobę.
+  </p>
 </section>
 
-<section class="section-tight">
-  <div class="grid-cards">
-    <div class="card"><div class="n">01</div><div class="title">Sprawne wdrożenie</div><div class="desc">Instalujemy i konfigurujemy terminal bezpośrednio w Twoim lokalu, bez przestojów w pracy.</div></div>
-    <div class="card"><div class="n">02</div><div class="title">Obsługa wysokiego ryzyka</div><div class="desc">Współpracujemy z instytucjami finansowymi otwartymi na Twoją branżę.</div></div>
-    <div class="card"><div class="n">03</div><div class="title">Integracja z kasą</div><div class="desc">Terminal łączy się z systemami POS i kasami fiskalnymi używanymi w klubach.</div></div>
-    <div class="card"><div class="n">04</div><div class="title">Bezpieczeństwo transakcji</div><div class="desc">Szyfrowanie zgodne ze standardem PCI DSS, ochrona przed chargeback.</div></div>
-    <div class="card"><div class="n">05</div><div class="title">Wsparcie 24/7</div><div class="desc">Serwis i pomoc techniczna dostępne kiedy tego potrzebujesz.</div></div>
-    <div class="card"><div class="n">06</div><div class="title">Przejrzyste warunki</div><div class="desc">Jasna struktura opłat, bez ukrytych kosztów i długoterminowych pułapek.</div></div>
+<!-- ZAKRES USŁUGI -->
+<section class="section section--bottom">
+  <div class="grid grid-3">
+    <div class="cell">
+      <div class="n">01</div>
+      <div class="cell-title">Konkurencyjna stawka prowizji</div>
+      <div class="cell-desc">
+        Prowizja od <span class="ph">[X,XX]</span>% za transakcję, ustalana indywidualnie
+        na podstawie obrotu i struktury płatności. Pełna kalkulacja przed podpisaniem umowy.
+      </div>
+    </div>
+    <div class="cell">
+      <div class="n">02</div>
+      <div class="cell-title">Wdrożenie bez przestojów</div>
+      <div class="cell-desc">
+        Instalujemy i konfigurujemy terminal na miejscu, w godzinach dopasowanych
+        do pracy lokalu. Szkolimy personel z obsługi urządzenia.
+      </div>
+    </div>
+    <div class="cell">
+      <div class="n">03</div>
+      <div class="cell-title">Obsługa wysokiego ryzyka</div>
+      <div class="cell-desc">
+        Współpracujemy z instytucjami finansowymi akceptującymi profile działalności
+        odrzucane w standardowym procesie bankowym.
+      </div>
+    </div>
+    <div class="cell">
+      <div class="n">04</div>
+      <div class="cell-title">Integracja z systemem sprzedaży</div>
+      <div class="cell-desc">
+        Terminal łączymy z używanym w lokalu systemem POS i kasą fiskalną,
+        aby wyeliminować ręczne przepisywanie kwot.
+      </div>
+    </div>
+    <div class="cell">
+      <div class="n">05</div>
+      <div class="cell-title">Bezpieczeństwo transakcji</div>
+      <div class="cell-desc">
+        Szyfrowanie zgodne ze standardem PCI DSS, monitoring transakcji
+        i wsparcie w postępowaniach reklamacyjnych oraz chargeback.
+      </div>
+    </div>
+    <div class="cell">
+      <div class="n">06</div>
+      <div class="cell-title">Wsparcie techniczne 24/7</div>
+      <div class="cell-desc">
+        Dedykowany opiekun klienta, całodobowa linia serwisowa i terminal
+        zastępczy na czas naprawy urządzenia.
+      </div>
+    </div>
   </div>
 </section>
 
+<!-- SPRZĘT -->
 <section class="split">
-  <div class="image-slot">Zdjęcie terminala płatniczego</div>
-  <div>
+  <div class="split-media">
+    <div class="image-slot">Zdjęcie terminala płatniczego</div>
+  </div>
+  <div class="split-text">
     <div class="eyebrow">Sprzęt</div>
-    <h2 style="margin-bottom:24px">Zaprojektowany do nocnej pracy</h2>
-    <p style="font-family:var(--sans);font-size:16px;color:var(--muted);line-height:1.75;max-width:460px">Kompaktowa obudowa odporna na wilgoć i przypadkowe zalanie, czytelny ekran nawet w ciemnym otoczeniu klubu, długi czas pracy na baterii i stabilne połączenie nawet przy dużym natężeniu ruchu gości.</p>
+    <h2>Zaprojektowany do pracy w trudnych warunkach</h2>
+    <p class="body-text">
+      Kompaktowa obudowa odporna na wilgoć i przypadkowe zalanie, ekran czytelny
+      również przy słabym oświetleniu, wydajna bateria na całą zmianę i stabilna
+      transmisja danych przy dużym natężeniu ruchu. Urządzenie obsługuje płatności
+      zbliżeniowe, kartą chipową oraz portfele mobilne.
+    </p>
+    <a href="kontakt.html" class="link-arrow">Zapytaj o dostępne modele →</a>
   </div>
 </section>
 
-<section class="cta-section">
+<!-- WARUNKI -->
+<section class="split split--media-right">
+  <div class="split-text">
+    <div class="eyebrow">Warunki współpracy</div>
+    <h2>Wszystko ustalone przed podpisaniem umowy</h2>
+    <p class="body-text">
+      Nie stosujemy opłat dopisywanych w trakcie trwania umowy ani kar za
+      wcześniejsze zakończenie współpracy. Otrzymujesz jedną tabelę opłat,
+      jasny okres wypowiedzenia i możliwość okresowej renegocjacji stawki
+      wraz ze wzrostem obrotu.
+    </p>
+    <a href="kontakt.html" class="link-arrow">Poproś o pisemną ofertę →</a>
+  </div>
+  <div class="split-media">
+    <div class="panel">
+      <div class="panel-label">Prowizja od transakcji</div>
+      <div class="panel-value">od <span class="accent"><span class="ph">[X,XX]</span>%</span></div>
+      <p class="panel-note">
+        Stawka ustalana indywidualnie po analizie profilu działalności.
+      </p>
+      <div class="panel-divider"></div>
+      <ul class="check-list">
+        <li><strong>Opłata aktywacyjna</strong> — 0 zł</li>
+        <li><strong>Instalacja i szkolenie personelu</strong> — w cenie usługi</li>
+        <li><strong>Wsparcie techniczne 24/7</strong> — w cenie usługi</li>
+        <li><strong>Opłata za brak obrotu</strong> — nie pobieramy</li>
+        <li><strong>Kara za wypowiedzenie umowy</strong> — nie stosujemy</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
   <h2>Zamów terminal dla swojego lokalu</h2>
-  <p>Odpowiadamy w ciągu 24 godzin z konkretną propozycją.</p>
-  <a href="kontakt.html" class="btn btn-primary">Umów konsultację</a>
+  <p>
+    Przedstawimy konkretną stawkę prowizji i termin wdrożenia dopasowany
+    do harmonogramu pracy Twojego lokalu.
+  </p>
+  <div class="cta-actions">
+    <a href="kontakt.html" class="btn btn-primary">Umów bezpłatną konsultację</a>
+    <a href="branze.html" class="btn btn-outline">Sprawdź obsługiwane branże</a>
+  </div>
+  <div class="cta-meta">Odpowiadamy w ciągu 24 godzin w dni robocze.</div>
 </section>
 
 <footer>
-  <div class="footer-grid">
-    <div>
-      <div class="footer-brand">VELVET <span>TERMINAL</span></div>
-      <p>Terminale płatnicze dla branż wysokiego ryzyka. Zaczynamy od klubów nocnych — rozwijamy się dalej.</p>
-    </div>
-    <div>
-      <div class="footer-col-title">Strona</div>
-      <div class="footer-links">
-        <a href="index.html">Strona główna</a>
-        <a href="uslugi.html">Usługi</a>
-        <a href="branze.html">Branże</a>
-        <a href="o-nas.html">O nas</a>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="ph">[NAZWA]</span></div>
+        <p class="footer-about">
+          Terminale płatnicze i obsługa transakcji dla branż wysokiego ryzyka.
+          Konkurencyjne stawki prowizji i wsparcie techniczne 24/7.
+        </p>
+      </div>
+      <div>
+        <div class="footer-col-title">Strona</div>
+        <div class="footer-list">
+          <a href="index.html">Strona główna</a>
+          <a href="uslugi.html">Usługi</a>
+          <a href="branze.html">Branże</a>
+          <a href="o-nas.html">O nas</a>
+          <a href="kontakt.html">Kontakt</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Kontakt</div>
+        <div class="footer-list">
+          <span class="ph">+48 XXX XXX XXX</span>
+          <span class="ph">kontakt@[domena].pl</span>
+          <a href="kontakt.html">Formularz kontaktowy →</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Zgodność</div>
+        <div class="footer-list">
+          <span>PCI DSS Level 1</span>
+          <span>Regulamin</span>
+          <span>Polityka prywatności</span>
+        </div>
       </div>
     </div>
-    <div>
-      <div class="footer-col-title">Kontakt</div>
-      <div class="footer-contact">
-        <span>+48 22 100 20 30</span>
-        <span>kontakt@velvetterminal.pl</span>
-        <a href="kontakt.html" style="color:var(--gold)">Formularz kontaktowy →</a>
-      </div>
+    <div class="footer-bottom">
+      <span>© 2026 <span class="ph">[NAZWA]</span>. Wszelkie prawa zastrzeżone.</span>
+      <span class="ph">[Miasto]</span>
     </div>
-    <div>
-      <div class="footer-col-title">Zgodność</div>
-      <div class="footer-contact">
-        <span>PCI DSS Level 1</span>
-        <span>Regulamin</span>
-        <span>Polityka prywatności</span>
-      </div>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 Velvet Terminal. Wszelkie prawa zastrzeżone.</span>
-    <span>Kraków, Polska</span>
   </div>
 </footer>
 

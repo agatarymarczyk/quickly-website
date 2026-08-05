@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[NAZWA] — Terminale płatnicze dla branż wysokiego ryzyka (podgląd)</title>
+<style>
+/* ==========================================================================
+   Design system — terminale płatnicze (placeholder brand) — wersja podglądu
+   Ta sama paleta i style co w plikach produkcyjnych css/style.css.
+   Fonty Google zastąpione stosem systemowym o zbliżonym charakterze —
+   Artifact blokuje CDN-y fontów, a w wersji produkcyjnej (repo) działają
+   Bodoni Moda + Manrope z Google Fonts.
+   ========================================================================== */
+:root{
+  --bg:#0a0912;
+  --bg-alt:#12101f;
+  --bg-panel:#171429;
+
+  --text:#f4f2f8;
+  --muted:#aaa3bd;
+  --muted-2:#847c99;
+  --muted-3:#5c5570;
+
+  --violet:#7c3aed;
+  --violet-hover:#8b5cf6;
+  --violet-light:#a78bfa;
+  --teal:#2dd4bf;
+  --teal-dim:rgba(45,212,191,0.12);
+
+  --line:rgba(255,255,255,0.09);
+  --line-strong:rgba(255,255,255,0.16);
+
+  --serif:Georgia,'Iowan Old Style','Palatino Linotype',serif;
+  --sans:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+
+  --pad-x:64px;
+  --maxw:1280px;
+  --header-h:78px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 20px);overflow-x:hidden}
+body{
+  background:var(--bg);color:var(--text);font-family:var(--sans);
+  overflow-x:hidden;min-height:100vh;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+body.nav-open{overflow:hidden}
+a{color:var(--violet-light);text-decoration:none;transition:color .2s}
+a:hover{color:var(--text)}
+img{max-width:100%;display:block}
+ul{list-style:none}
+:focus-visible{outline:2px solid var(--violet-light);outline-offset:2px}
+
+.eyebrow{font-size:13px;letter-spacing:0.22em;color:var(--violet-light);text-transform:uppercase;margin-bottom:18px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;color:var(--text);text-wrap:balance}
+h2{font-size:clamp(27px,3vw,40px);line-height:1.15}
+h3{font-size:22px;line-height:1.3}
+.lead{font-size:18px;color:var(--muted);line-height:1.7}
+.body-text{font-size:16px;color:var(--muted);line-height:1.75}
+
+.ph{color:var(--violet-light);border-bottom:1px dashed rgba(167,139,250,0.45);white-space:nowrap}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--sans);font-size:15px;font-weight:700;letter-spacing:0.01em;padding:16px 32px;border-radius:3px;border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,color .2s;text-align:center}
+.btn.btn-primary{background:var(--violet);color:#fff}
+.btn.btn-primary:hover{background:var(--violet-hover);color:#fff}
+.btn.btn-outline{background:transparent;color:var(--text);border-color:var(--line-strong)}
+.btn.btn-outline:hover{border-color:var(--violet-light);color:var(--violet-light)}
+.btn-sm{padding:12px 24px;font-size:14px}
+.link-arrow{font-size:14px;font-weight:700;color:var(--violet-light)}
+
+.site-header{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 var(--pad-x);min-height:var(--header-h);background:rgba(10,9,18,0.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-family:var(--serif);font-size:19px;letter-spacing:0.08em;color:var(--text);font-weight:700;white-space:nowrap;cursor:pointer;background:none;border:none}
+.logo:hover{color:var(--text)}
+.main-nav{display:flex;align-items:center;gap:34px}
+.main-nav a:not(.btn){font-size:14px;color:var(--muted);white-space:nowrap;cursor:pointer}
+.main-nav a:not(.btn):hover{color:var(--text)}
+.main-nav a.active{color:var(--text);box-shadow:inset 0 -1px 0 var(--violet-light);padding-bottom:5px}
+.nav-cta{white-space:nowrap}
+.nav-cta-mobile{display:none}
+.menu-toggle{display:none;background:none;border:none;color:var(--text);font-size:24px;line-height:1;cursor:pointer;padding:8px}
+
+.section{padding:110px var(--pad-x);max-width:var(--maxw);margin:0 auto}
+.section--bottom{padding-top:0}
+.section-intro{max-width:620px;margin-bottom:56px}
+.section-intro .body-text{margin-top:20px}
+
+.page-hero{padding:100px var(--pad-x) 72px;max-width:var(--maxw);margin:0 auto}
+.page-hero h1{font-size:clamp(34px,5vw,60px);line-height:1.08;max-width:840px;margin-bottom:26px}
+.page-hero .lead{max-width:640px}
+
+.hero{padding:96px var(--pad-x) 72px;background:radial-gradient(ellipse 60% 50% at 82% 12%, rgba(124,58,237,0.24), transparent 62%),radial-gradient(ellipse 55% 45% at 6% 96%, rgba(45,212,191,0.10), transparent 62%),var(--bg)}
+.hero-inner{max-width:var(--maxw);margin:0 auto}
+.hero h1{font-size:clamp(36px,5.6vw,74px);line-height:1.06;max-width:940px;margin-bottom:28px}
+.hero h1 em{font-style:italic;color:var(--violet-light)}
+.hero .lead{max-width:600px;font-size:19px;margin-bottom:40px}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:72px}
+
+.grid{display:grid;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.grid > .cell{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:36px 32px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.cell .n{font-family:var(--serif);font-size:26px;color:var(--violet-light);margin-bottom:18px}
+.cell .cell-title{font-weight:700;font-size:17px;color:var(--text);margin-bottom:10px;line-height:1.35}
+.cell .cell-desc{font-size:14px;color:var(--muted-2);line-height:1.65}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);max-width:760px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.stats.stats-4{grid-template-columns:repeat(4,1fr);max-width:none}
+.stats .stat{padding:24px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat .value{font-family:var(--serif);font-size:30px;line-height:1.15;color:var(--text);margin-bottom:8px}
+.stat .value .accent{color:var(--teal)}
+.stat .label{font-size:13px;color:var(--muted-2);line-height:1.45}
+
+.trust-bar{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px var(--pad-x);display:flex;gap:12px 18px;flex-wrap:wrap;justify-content:center;font-size:12.5px;color:var(--muted-2);letter-spacing:0.06em;text-transform:uppercase;text-align:center}
+.trust-bar .sep{color:var(--muted-3)}
+
+.split{padding:0 var(--pad-x) 110px;max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split--media-right .split-media{order:2}
+.split--media-right .split-text{order:1}
+.split-text{max-width:520px}
+.split-text h2{margin-bottom:20px}
+.split-text .body-text{margin-bottom:26px}
+
+.image-slot{width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,#1c1733,#0e0d16);border:1px solid var(--line);border-radius:3px;color:var(--muted-3);font-size:13px;letter-spacing:0.04em;text-align:center;padding:24px}
+
+.panel{background:var(--bg-panel);border:1px solid var(--line);border-radius:3px;padding:40px 36px}
+.panel-label{font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted-2);margin-bottom:14px}
+.panel-value{font-family:var(--serif);font-size:clamp(34px,4vw,50px);line-height:1.05;color:var(--text);margin-bottom:8px}
+.panel-value .accent{color:var(--teal)}
+.panel-note{font-size:13px;color:var(--muted-3);line-height:1.6;margin-bottom:28px}
+.panel-divider{height:1px;background:var(--line);margin:0 0 26px}
+
+.check-list{display:flex;flex-direction:column;gap:14px}
+.check-list li{position:relative;padding-left:26px;font-size:15px;color:var(--muted);line-height:1.6}
+.check-list li::before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;background:var(--teal);transform:rotate(45deg);border-radius:1px}
+.check-list strong{color:var(--text);font-weight:700}
+
+.badge{display:inline-block;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted-2);border:1px solid var(--line-strong);padding:5px 11px;border-radius:2px;margin-bottom:16px}
+.badge-teal{color:var(--teal);border-color:rgba(45,212,191,0.35);background:var(--teal-dim)}
+
+.support{background:linear-gradient(135deg,rgba(124,58,237,0.16),rgba(45,212,191,0.08)),var(--bg-alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:96px var(--pad-x);margin-bottom:110px}
+.support-inner{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.support h2{margin-bottom:20px}
+.support-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.support-metrics .m{background:var(--bg-alt);padding:28px 24px}
+.support-metrics .m .mv{font-family:var(--serif);font-size:30px;color:var(--teal);margin-bottom:6px}
+.support-metrics .m .ml{font-size:13px;color:var(--muted-2);line-height:1.5}
+
+.mission{padding:64px var(--pad-x) 100px;max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:0.7fr 1.3fr;gap:56px;border-top:1px solid var(--line)}
+.mission .eyebrow{margin-bottom:0}
+.mission p{font-family:var(--serif);font-size:clamp(21px,2.2vw,29px);line-height:1.5;color:var(--text);max-width:720px}
+
+.cta{padding:96px var(--pad-x);text-align:center;background:linear-gradient(135deg,rgba(124,58,237,0.20),rgba(45,212,191,0.09)),var(--bg-alt);border-top:1px solid var(--line)}
+.cta h2{max-width:720px;margin:0 auto 22px}
+.cta p{font-size:16px;color:var(--muted);margin:0 auto 36px;max-width:560px;line-height:1.7}
+.cta-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.cta-meta{margin-top:28px;font-size:13px;color:var(--muted-3)}
+
+.contact{padding:0 var(--pad-x) 110px;max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:start}
+form{display:flex;flex-direction:column;gap:20px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.field label{display:block;font-size:13px;color:var(--muted-2);margin-bottom:9px}
+input,textarea,select{width:100%;background:rgba(255,255,255,0.03);border:1px solid var(--line-strong);color:var(--text);padding:14px 16px;font-family:var(--sans);font-size:15px;border-radius:3px;transition:border-color .2s}
+input::placeholder,textarea::placeholder{color:var(--muted-3)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--violet-light)}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted-2) 50%),linear-gradient(135deg,var(--muted-2) 50%,transparent 50%);background-position:calc(100% - 20px) center,calc(100% - 15px) center;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select option{background:var(--bg-alt);color:var(--text)}
+textarea{resize:vertical;min-height:130px}
+.form-consent{font-size:12.5px;color:var(--muted-3);line-height:1.6}
+.form-submit{align-self:flex-start}
+
+.info-box{border:1px solid var(--line);border-radius:3px;padding:34px 32px;margin-bottom:24px;background:var(--bg-alt)}
+.info-box .box-title{font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--text);margin-bottom:22px}
+.info-rows{display:flex;flex-direction:column;gap:18px;font-size:15px;color:var(--muted)}
+.info-rows .k{display:block;font-size:12px;color:var(--muted-2);margin-bottom:5px}
+
+.success-box{display:none;border:1px solid rgba(45,212,191,0.35);background:var(--teal-dim);padding:40px 36px;border-radius:3px}
+.success-box.show{display:block}
+.success-box .title{font-family:var(--serif);font-size:25px;color:var(--teal);margin-bottom:14px}
+.success-box p{font-size:15px;color:var(--muted);line-height:1.7}
+
+footer{border-top:1px solid var(--line);padding:64px var(--pad-x) 28px}
+.footer-inner{max-width:var(--maxw);margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid var(--line)}
+.footer-brand{font-family:var(--serif);font-size:19px;letter-spacing:0.06em;color:var(--text);margin-bottom:14px;font-weight:700}
+.footer-about{font-size:14px;color:var(--muted-2);line-height:1.7;max-width:300px}
+.footer-col-title{font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text);margin-bottom:16px}
+.footer-list{display:flex;flex-direction:column;gap:11px;font-size:14px;color:var(--muted-2)}
+.footer-list a{color:var(--muted-2);cursor:pointer}
+.footer-list a:hover{color:var(--violet-light)}
+.footer-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:24px;font-size:12px;color:var(--muted-3)}
+
+/* --- Router: jedna strona widoczna naraz -------------------------------- */
+.page{display:none}
+.page.is-active{display:block}
+
+/* --- Baner podglądu ------------------------------------------------------ */
+.preview-banner{
+  background:var(--violet);color:#fff;text-align:center;
+  font-size:13px;font-weight:600;padding:9px var(--pad-x);
+  letter-spacing:0.01em;
+}
+.preview-banner strong{font-weight:800}
+
+@media (max-width:1100px){
+  :root{--pad-x:40px}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:36px}
+}
+@media (max-width:940px){
+  :root{--pad-x:24px}
+  .menu-toggle{display:block}
+  .site-header{backdrop-filter:none;background:var(--bg)}
+  .main-nav{position:fixed;inset:0;z-index:40;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:24px;padding:calc(var(--header-h) + 32px) 24px 40px;background:var(--bg);overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility .22s ease}
+  .main-nav.open{opacity:1;visibility:visible;pointer-events:auto}
+  .main-nav a:not(.btn){font-size:18px}
+  .nav-cta{display:none}
+  .nav-cta-mobile{display:inline-flex;margin-top:12px}
+  .grid-3,.grid-4{grid-template-columns:repeat(2,1fr)}
+  .split,.support-inner,.contact,.mission{grid-template-columns:1fr;gap:40px}
+  .split--media-right .split-media,.split--media-right .split-text{order:0}
+  .split-text{max-width:none}
+  .section{padding:80px var(--pad-x)}
+  .hero{padding:72px var(--pad-x) 56px}
+  .hero-actions{margin-bottom:56px}
+  .support{padding:72px var(--pad-x);margin-bottom:80px}
+  .cta{padding:72px var(--pad-x)}
+  .split{padding-bottom:80px}
+  .contact{padding-bottom:80px}
+  .stats.stats-4{grid-template-columns:repeat(2,1fr)}
+  .preview-banner{padding:9px 24px}
+}
+@media (max-width:600px){
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .stats,.stats.stats-4{grid-template-columns:1fr}
+  .support-metrics{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:32px}
+  .btn{width:100%}
+  .hero-actions,.cta-actions{flex-direction:column}
+  .form-submit{width:100%}
+  .panel,.info-box{padding:28px 24px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition-duration:0.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<div class="preview-banner">Podgląd robocza wersja — treści i nazwa firmy to placeholdery, docelowo strona żyje pod własną domeną z 5 osobnymi adresami URL</div>
+
+<header class="site-header">
+  <button class="logo" data-nav="home">[NAZWA]</button>
+  <button class="menu-toggle" aria-label="Menu" aria-controls="main-nav">☰</button>
+  <nav class="main-nav" id="main-nav">
+    <a data-nav="home">Strona główna</a>
+    <a data-nav="uslugi">Usługi</a>
+    <a data-nav="branze">Branże</a>
+    <a data-nav="o-nas">O nas</a>
+    <a data-nav="kontakt">Kontakt</a>
+    <a data-nav="kontakt" class="btn btn-primary btn-sm nav-cta-mobile">Umów konsultację</a>
+  </nav>
+  <a data-nav="kontakt" class="btn btn-primary btn-sm nav-cta">Umów konsultację</a>
+</header>
+
+<main>
+
+<!-- ============================== HOME ============================== -->
+<div class="page" id="page-home" data-title="[NAZWA] — Terminale płatnicze dla branż wysokiego ryzyka">
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Obsługa płatności dla branż wysokiego ryzyka</div>
+    <h1>Płatności kartą tam, gdzie inni mówią <em>nie.</em></h1>
+    <p class="lead">
+      Dostarczamy, wdrażamy i serwisujemy terminale płatnicze dla przedsiębiorstw
+      klasyfikowanych jako wysokiego ryzyka. Konkurencyjne stawki prowizji,
+      umowa bez ukrytych opłat i wsparcie techniczne dostępne całą dobę.
+    </p>
+    <div class="hero-actions">
+      <a data-nav="kontakt" class="btn btn-primary">Umów bezpłatną konsultację</a>
+      <a data-nav="uslugi" class="btn btn-outline">Poznaj ofertę</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="value">od <span class="accent"><span class="ph">[X,XX]</span>%</span></div><div class="label">Prowizja od transakcji</div></div>
+      <div class="stat"><div class="value"><span class="accent">24/7</span></div><div class="label">Wsparcie techniczne</div></div>
+      <div class="stat"><div class="value">0 zł</div><div class="label">Opłat ukrytych w umowie</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="trust-bar">
+  <span>Zgodność z PCI DSS</span><span class="sep">·</span>
+  <span>Konkurencyjne stawki prowizji</span><span class="sep">·</span>
+  <span>Dedykowany opiekun klienta</span><span class="sep">·</span>
+  <span>Umowa bez ukrytych opłat</span>
+</div>
+
+<section class="section">
+  <div class="section-intro">
+    <div class="eyebrow">Dlaczego my</div>
+    <h2>Cztery powody, dla których warto z nami rozmawiać</h2>
+    <p class="body-text">
+      Specjalizujemy się w segmencie, który większość dostawców omija. Dzięki temu
+      rozumiemy realia Twojej działalności i potrafimy zaproponować warunki,
+      jakich nie znajdziesz w standardowej ofercie bankowej.
+    </p>
+  </div>
+  <div class="grid grid-4">
+    <div class="cell"><div class="n">01</div><div class="cell-title">Konkurencyjne stawki prowizji</div><div class="cell-desc">Negocjujemy warunki indywidualnie dla każdego klienta. Prowizja od <span class="ph">[X,XX]</span>% za transakcję, bez opłat za aktywację i bez limitów obrotu ukrytych w regulaminie.</div></div>
+    <div class="cell"><div class="n">02</div><div class="cell-title">Wsparcie techniczne 24/7</div><div class="cell-desc">Dedykowany opiekun klienta i całodobowa linia serwisowa. Odpowiadamy także w nocy i w weekendy — wtedy, gdy Twój lokal realnie pracuje.</div></div>
+    <div class="cell"><div class="n">03</div><div class="cell-title">Wdrożenie w kilka dni</div><div class="cell-desc">Krótka ścieżka decyzyjna i sprawna weryfikacja dokumentów. Od pierwszego kontaktu do pierwszej transakcji mija zwykle kilka dni roboczych.</div></div>
+    <div class="cell"><div class="n">04</div><div class="cell-title">Przejrzyste warunki umowy</div><div class="cell-desc">Jedna tabela opłat, jasny okres wypowiedzenia, brak kar za wcześniejsze zakończenie współpracy. Wszystko ustalamy przed podpisaniem.</div></div>
+  </div>
+</section>
+
+<section class="split split--media-right">
+  <div class="split-text">
+    <div class="eyebrow">Stawki i rozliczenia</div>
+    <h2>Prowizja, którą warto porównać</h2>
+    <p class="body-text">
+      W sektorze wysokiego ryzyka standardem są wysokie narzuty i nieprzewidywalne
+      opłaty dodatkowe. Pracujemy inaczej: przedstawiamy pełną kalkulację przed
+      podpisaniem umowy, a stawkę ustalamy na podstawie realnego profilu Twojej
+      działalności — obrotu, średniej wartości transakcji i struktury płatności.
+    </p>
+    <a data-nav="kontakt" class="link-arrow">Poproś o indywidualną kalkulację →</a>
+  </div>
+  <div class="split-media">
+    <div class="panel">
+      <div class="panel-label">Prowizja od transakcji</div>
+      <div class="panel-value">od <span class="accent"><span class="ph">[X,XX]</span>%</span></div>
+      <p class="panel-note">Stawka ustalana indywidualnie. Ostateczne warunki przedstawiamy w pisemnej ofercie po analizie profilu działalności.</p>
+      <div class="panel-divider"></div>
+      <ul class="check-list">
+        <li><strong>Bez opłaty aktywacyjnej</strong> — instalacja i konfiguracja w cenie usługi</li>
+        <li><strong>Rozliczenia w cyklu dobowym</strong> — środki na koncie następnego dnia roboczego</li>
+        <li><strong>Brak opłat za brak obrotu</strong> — nie płacisz w miesiącach niższej sprzedaży</li>
+        <li><strong>Jedna tabela opłat</strong> — bez kosztów dopisywanych w trakcie umowy</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--bottom">
+  <div class="section-intro">
+    <div class="eyebrow">Jak to działa</div>
+    <h2>Od zgłoszenia do pierwszej transakcji</h2>
+  </div>
+  <div class="grid grid-4">
+    <div class="cell"><div class="n">01</div><div class="cell-title">Zgłoszenie</div><div class="cell-desc">Wypełniasz krótki formularz i opisujesz profil działalności. Kontaktujemy się w ciągu 24 godzin.</div></div>
+    <div class="cell"><div class="n">02</div><div class="cell-title">Analiza i oferta</div><div class="cell-desc">Weryfikujemy dokumenty, oceniamy profil ryzyka i przedstawiamy pisemną ofertę ze stawką prowizji.</div></div>
+    <div class="cell"><div class="n">03</div><div class="cell-title">Wdrożenie</div><div class="cell-desc">Dostarczamy terminal, konfigurujemy go na miejscu i integrujemy z Twoim systemem sprzedaży.</div></div>
+    <div class="cell"><div class="n">04</div><div class="cell-title">Stała opieka</div><div class="cell-desc">Dedykowany opiekun, wsparcie techniczne 24/7 i okresowy przegląd warunków współpracy.</div></div>
+  </div>
+</section>
+
+<section class="support">
+  <div class="support-inner">
+    <div>
+      <div class="badge badge-teal">Wsparcie klienta</div>
+      <h2>Jesteśmy dostępni, gdy Twój biznes pracuje</h2>
+      <p class="body-text">
+        Awaria terminala w środku nocy to utracony przychód. Dlatego nasze wsparcie
+        nie działa w godzinach biurowych, ale wtedy, gdy realnie go potrzebujesz —
+        siedem dni w tygodniu, również w weekendy i święta.
+      </p>
+      <ul class="check-list">
+        <li><strong>Dedykowany opiekun klienta</strong> — jedna osoba znająca Twoją umowę i historię zgłoszeń</li>
+        <li><strong>Całodobowa linia serwisowa</strong> — kontakt telefoniczny bez automatycznych menu</li>
+        <li><strong>Terminal zastępczy</strong> — wysyłka urządzenia na czas naprawy</li>
+        <li><strong>Pomoc przy rozliczeniach</strong> — wsparcie w reklamacjach i sprawach chargeback</li>
+      </ul>
+    </div>
+    <div class="support-metrics">
+      <div class="m"><div class="mv">24/7</div><div class="ml">Dostępność linii serwisowej</div></div>
+      <div class="m"><div class="mv">1</div><div class="ml">Dedykowany opiekun klienta</div></div>
+      <div class="m"><div class="mv">7/7</div><div class="ml">Dni w tygodniu, także święta</div></div>
+      <div class="m"><div class="mv">PCI&nbsp;DSS</div><div class="ml">Standard bezpieczeństwa danych</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="split">
+  <div class="split-media"><div class="image-slot">Zdjęcie wnętrza lokalu / klubu nocnego</div></div>
+  <div class="split-text">
+    <div class="eyebrow">Branże</div>
+    <h2>Zaczynamy od klubów nocnych</h2>
+    <p class="body-text">
+      Znamy specyfikę pracy nocnej — zmienne natężenie ruchu, wysoki udział
+      płatności zbliżeniowych i personel zmianowy. Terminal i procedury obsługi
+      dobieramy do tych warunków, a nie do uniwersalnego schematu.
+      Sukcesywnie rozszerzamy ofertę o kolejne branże wysokiego ryzyka.
+    </p>
+    <a data-nav="branze" class="link-arrow">Zobacz wszystkie branże →</a>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Sprawdź, jakie warunki możemy Ci zaproponować</h2>
+  <p>Konsultacja jest bezpłatna i nie zobowiązuje do podpisania umowy. Przygotujemy kalkulację dopasowaną do profilu Twojej działalności.</p>
+  <div class="cta-actions">
+    <a data-nav="kontakt" class="btn btn-primary">Umów bezpłatną konsultację</a>
+    <a data-nav="uslugi" class="btn btn-outline">Zobacz zakres usługi</a>
+  </div>
+  <div class="cta-meta">Odpowiadamy w ciągu 24 godzin w dni robocze.</div>
+</section>
+
+</div>
+
+<!-- ============================== USŁUGI ============================== -->
+<div class="page" id="page-uslugi" data-title="Usługi — [NAZWA]">
+
+<section class="page-hero">
+  <div class="eyebrow">Nasza usługa</div>
+  <h1>Terminal płatniczy stacjonarny</h1>
+  <p class="lead">Kompletna obsługa płatności kartą w Twoim lokalu — od doboru urządzenia i negocjacji stawki prowizji, przez wdrożenie na miejscu, aż po stały serwis techniczny dostępny całą dobę.</p>
+</section>
+
+<section class="section section--bottom">
+  <div class="grid grid-3">
+    <div class="cell"><div class="n">01</div><div class="cell-title">Konkurencyjna stawka prowizji</div><div class="cell-desc">Prowizja od <span class="ph">[X,XX]</span>% za transakcję, ustalana indywidualnie na podstawie obrotu i struktury płatności. Pełna kalkulacja przed podpisaniem umowy.</div></div>
+    <div class="cell"><div class="n">02</div><div class="cell-title">Wdrożenie bez przestojów</div><div class="cell-desc">Instalujemy i konfigurujemy terminal na miejscu, w godzinach dopasowanych do pracy lokalu. Szkolimy personel z obsługi urządzenia.</div></div>
+    <div class="cell"><div class="n">03</div><div class="cell-title">Obsługa wysokiego ryzyka</div><div class="cell-desc">Współpracujemy z instytucjami finansowymi akceptującymi profile działalności odrzucane w standardowym procesie bankowym.</div></div>
+    <div class="cell"><div class="n">04</div><div class="cell-title">Integracja z systemem sprzedaży</div><div class="cell-desc">Terminal łączymy z używanym w lokalu systemem POS i kasą fiskalną, aby wyeliminować ręczne przepisywanie kwot.</div></div>
+    <div class="cell"><div class="n">05</div><div class="cell-title">Bezpieczeństwo transakcji</div><div class="cell-desc">Szyfrowanie zgodne ze standardem PCI DSS, monitoring transakcji i wsparcie w postępowaniach reklamacyjnych oraz chargeback.</div></div>
+    <div class="cell"><div class="n">06</div><div class="cell-title">Wsparcie techniczne 24/7</div><div class="cell-desc">Dedykowany opiekun klienta, całodobowa linia serwisowa i terminal zastępczy na czas naprawy urządzenia.</div></div>
+  </div>
+</section>
+
+<section class="split">
+  <div class="split-media"><div class="image-slot">Zdjęcie terminala płatniczego</div></div>
+  <div class="split-text">
+    <div class="eyebrow">Sprzęt</div>
+    <h2>Zaprojektowany do pracy w trudnych warunkach</h2>
+    <p class="body-text">Kompaktowa obudowa odporna na wilgoć i przypadkowe zalanie, ekran czytelny również przy słabym oświetleniu, wydajna bateria na całą zmianę i stabilna transmisja danych przy dużym natężeniu ruchu. Urządzenie obsługuje płatności zbliżeniowe, kartą chipową oraz portfele mobilne.</p>
+    <a data-nav="kontakt" class="link-arrow">Zapytaj o dostępne modele →</a>
+  </div>
+</section>
+
+<section class="split split--media-right">
+  <div class="split-text">
+    <div class="eyebrow">Warunki współpracy</div>
+    <h2>Wszystko ustalone przed podpisaniem umowy</h2>
+    <p class="body-text">Nie stosujemy opłat dopisywanych w trakcie trwania umowy ani kar za wcześniejsze zakończenie współpracy. Otrzymujesz jedną tabelę opłat, jasny okres wypowiedzenia i możliwość okresowej renegocjacji stawki wraz ze wzrostem obrotu.</p>
+    <a data-nav="kontakt" class="link-arrow">Poproś o pisemną ofertę →</a>
+  </div>
+  <div class="split-media">
+    <div class="panel">
+      <div class="panel-label">Prowizja od transakcji</div>
+      <div class="panel-value">od <span class="accent"><span class="ph">[X,XX]</span>%</span></div>
+      <p class="panel-note">Stawka ustalana indywidualnie po analizie profilu działalności.</p>
+      <div class="panel-divider"></div>
+      <ul class="check-list">
+        <li><strong>Opłata aktywacyjna</strong> — 0 zł</li>
+        <li><strong>Instalacja i szkolenie personelu</strong> — w cenie usługi</li>
+        <li><strong>Wsparcie techniczne 24/7</strong> — w cenie usługi</li>
+        <li><strong>Opłata za brak obrotu</strong> — nie pobieramy</li>
+        <li><strong>Kara za wypowiedzenie umowy</strong> — nie stosujemy</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Zamów terminal dla swojego lokalu</h2>
+  <p>Przedstawimy konkretną stawkę prowizji i termin wdrożenia dopasowany do harmonogramu pracy Twojego lokalu.</p>
+  <div class="cta-actions">
+    <a data-nav="kontakt" class="btn btn-primary">Umów bezpłatną konsultację</a>
+    <a data-nav="branze" class="btn btn-outline">Sprawdź obsługiwane branże</a>
+  </div>
+  <div class="cta-meta">Odpowiadamy w ciągu 24 godzin w dni robocze.</div>
+</section>
+
+</div>
+
+<!-- ============================== BRANŻE ============================== -->
+<div class="page" id="page-branze" data-title="Branże — [NAZWA]">
+
+<section class="page-hero">
+  <div class="eyebrow">Obsługiwane branże</div>
+  <h1>Specjalizacja w segmencie wysokiego ryzyka</h1>
+  <p class="lead">Działalność Twojej firmy jest legalna, ale bank klasyfikuje ją jako trudną? To dokładnie ten obszar, w którym pracujemy. Obsługę rozpoczynamy od klubów nocnych i sukcesywnie rozszerzamy ofertę na kolejne sektory.</p>
+</section>
+
+<section class="split split--media-right">
+  <div class="split-text">
+    <div class="badge badge-teal">Obsługujemy obecnie</div>
+    <h2>Kluby nocne i lokale rozrywkowe</h2>
+    <p class="body-text">Wysoki udział płatności zbliżeniowych, szczytowe natężenie ruchu w godzinach nocnych i praca zmianowa personelu wymagają rozwiązań przygotowanych pod te warunki. Zapewniamy urządzenia odporne na intensywną eksploatację, konkurencyjną stawkę prowizji oraz wsparcie techniczne czynne również w środku nocy i w weekendy.</p>
+    <a data-nav="uslugi" class="link-arrow">Zobacz zakres usługi →</a>
+  </div>
+  <div class="split-media"><div class="image-slot">Zdjęcie wnętrza klubu nocnego</div></div>
+</section>
+
+<section class="section section--bottom">
+  <div class="section-intro">
+    <div class="eyebrow">Kierunki rozwoju</div>
+    <h2>Rozwijamy się w kolejne branże wysokiego ryzyka</h2>
+    <p class="body-text">Poniższe sektory obejmiemy obsługą w najbliższych etapach rozwoju. Jeśli prowadzisz działalność w jednym z nich, zgłoś się już teraz — klientów z listy oczekujących obsługujemy w pierwszej kolejności.</p>
+  </div>
+  <div class="grid grid-3">
+    <div class="cell"><div class="badge">W przygotowaniu</div><div class="cell-title">Kasyna i salony gier</div><div class="cell-desc">Obsługa transakcji o wysokiej wartości w środowisku objętym nadzorem regulacyjnym.</div></div>
+    <div class="cell"><div class="badge">W przygotowaniu</div><div class="cell-title">Kantory kryptowalut</div><div class="cell-desc">Rozliczenia w modelu fiat–krypto wraz z obsługą procedur weryfikacji klienta.</div></div>
+    <div class="cell"><div class="badge">W przygotowaniu</div><div class="cell-title">Sklepy nocne i alkoholowe</div><div class="cell-desc">Terminale dla punktów sprzedaży czynnych całą dobę, w tym w dni ustawowo wolne.</div></div>
+    <div class="cell"><div class="badge">W przygotowaniu</div><div class="cell-title">Branża CBD i suplementów</div><div class="cell-desc">Obsługa płatności dla asortymentu o ograniczonej dostępności usług bankowych.</div></div>
+    <div class="cell"><div class="badge">W przygotowaniu</div><div class="cell-title">Eventy i festiwale muzyczne</div><div class="cell-desc">Mobilne i stacjonarne punkty sprzedaży obsługujące wysoki wolumen w krótkim czasie.</div></div>
+    <div class="cell"><div class="badge badge-teal">Zapytaj o swoją branżę</div><div class="cell-title">Twój sektor nie jest wymieniony?</div><div class="cell-desc">Rozpatrujemy zgłoszenia indywidualnie. Opisz swoją działalność — ocenimy możliwość obsługi i wrócimy z odpowiedzią w ciągu 24 godzin.</div></div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Nie odkładaj rozmowy o płatnościach</h2>
+  <p>Nawet jeśli Twoja branża jest dopiero w naszych planach rozwojowych, warto się zgłosić. Zgłoszenia z listy oczekujących obsługujemy priorytetowo.</p>
+  <div class="cta-actions">
+    <a data-nav="kontakt" class="btn btn-primary">Zgłoś swoją działalność</a>
+    <a data-nav="o-nas" class="btn btn-outline">Poznaj nas bliżej</a>
+  </div>
+  <div class="cta-meta">Konsultacja jest bezpłatna i nie zobowiązuje do podpisania umowy.</div>
+</section>
+
+</div>
+
+<!-- ============================== O NAS ============================== -->
+<div class="page" id="page-o-nas" data-title="O nas — [NAZWA]">
+
+<section class="page-hero">
+  <div class="eyebrow">O nas</div>
+  <h1>Płatności bez wykluczenia</h1>
+  <p class="lead">Powstaliśmy w odpowiedzi na wyraźną lukę rynkową: przedsiębiorstwa działające w pełni legalnie, lecz klasyfikowane przez instytucje finansowe jako trudne, pozostają bez dostępu do podstawowych narzędzi płatniczych albo otrzymują ofertę na warunkach znacznie odbiegających od rynkowych. Zmieniamy ten stan rzeczy.</p>
+</section>
+
+<section class="mission">
+  <div class="eyebrow">Nasza misja</div>
+  <p>Dostęp do niezawodnego terminala płatniczego i uczciwej stawki prowizji nie powinien zależeć od tego, jak konserwatywną politykę ryzyka prowadzi Twój bank. Budujemy infrastrukturę płatniczą dla branż, które inni pomijają — i traktujemy wsparcie klienta jako integralną część usługi, nie dodatek do umowy.</p>
+</section>
+
+<section class="section section--bottom">
+  <div class="section-intro">
+    <div class="eyebrow">Jak pracujemy</div>
+    <h2>Cztery zasady, których się trzymamy</h2>
+  </div>
+  <div class="grid grid-4">
+    <div class="cell"><div class="n">01</div><div class="cell-title">Dyskrecja</div><div class="cell-desc">Rozumiemy, że Twoja działalność nie potrzebuje rozgłosu. Nie publikujemy listy klientów ani nie wykorzystujemy nazw lokali w materiałach marketingowych.</div></div>
+    <div class="cell"><div class="n">02</div><div class="cell-title">Przewidywalność</div><div class="cell-desc">Warunki finansowe ustalamy przed podpisaniem umowy i nie zmieniamy ich jednostronnie w trakcie współpracy.</div></div>
+    <div class="cell"><div class="n">03</div><div class="cell-title">Zgodność</div><div class="cell-desc">Każde wdrożenie realizujemy zgodnie ze standardem PCI DSS oraz obowiązującymi regulacjami sektora finansowego.</div></div>
+    <div class="cell"><div class="n">04</div><div class="cell-title">Partnerstwo</div><div class="cell-desc">Nasza rola nie kończy się na podpisaniu umowy. Dedykowany opiekun i wsparcie 24/7 są częścią usługi, a nie płatnym rozszerzeniem.</div></div>
+  </div>
+</section>
+
+<section class="section section--bottom">
+  <div class="stats stats-4">
+    <div class="stat"><div class="value">od <span class="accent"><span class="ph">[X,XX]</span>%</span></div><div class="label">Prowizja od transakcji</div></div>
+    <div class="stat"><div class="value"><span class="accent">24/7</span></div><div class="label">Dostępność wsparcia</div></div>
+    <div class="stat"><div class="value">PCI&nbsp;DSS</div><div class="label">Standard bezpieczeństwa</div></div>
+    <div class="stat"><div class="value">0 zł</div><div class="label">Opłat ukrytych w umowie</div></div>
+  </div>
+</section>
+
+<section class="support">
+  <div class="support-inner">
+    <div>
+      <div class="badge badge-teal">Wsparcie klienta</div>
+      <h2>Obsługa, która nie kończy się na wdrożeniu</h2>
+      <p class="body-text">W naszym modelu współpracy opiekun klienta jest przypisany na stałe — zna warunki Twojej umowy, historię zgłoszeń i specyfikę lokalu. Nie musisz za każdym razem tłumaczyć sprawy od początku ani przechodzić przez wielopoziomowe menu automatycznej infolinii.</p>
+      <ul class="check-list">
+        <li><strong>Stały opiekun klienta</strong> — kontakt bezpośredni, bez przekierowań</li>
+        <li><strong>Linia serwisowa 24/7</strong> — również w noce, weekendy i święta</li>
+        <li><strong>Terminal zastępczy</strong> — wysyłany na czas naprawy urządzenia</li>
+        <li><strong>Okresowy przegląd warunków</strong> — renegocjacja stawki wraz ze wzrostem obrotu</li>
+      </ul>
+    </div>
+    <div class="split-media"><div class="image-slot">Zdjęcie zespołu / biura</div></div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Porozmawiajmy o Twojej działalności</h2>
+  <p>Wystarczy krótka rozmowa, aby ocenić możliwość obsługi i przedstawić wstępne warunki. Konsultacja jest bezpłatna i nie zobowiązuje do niczego.</p>
+  <div class="cta-actions">
+    <a data-nav="kontakt" class="btn btn-primary">Umów bezpłatną konsultację</a>
+    <a data-nav="uslugi" class="btn btn-outline">Zobacz zakres usługi</a>
+  </div>
+  <div class="cta-meta">Odpowiadamy w ciągu 24 godzin w dni robocze.</div>
+</section>
+
+</div>
+
+<!-- ============================== KONTAKT ============================== -->
+<div class="page" id="page-kontakt" data-title="Kontakt — [NAZWA]">
+
+<section class="page-hero">
+  <div class="eyebrow">Kontakt</div>
+  <h1>Umów bezpłatną konsultację</h1>
+  <p class="lead">Opisz krótko profil swojej działalności — przygotujemy indywidualną kalkulację stawki prowizji oraz proponowany termin wdrożenia. Odpowiadamy w ciągu 24 godzin w dni robocze. Konsultacja nie zobowiązuje do podpisania umowy.</p>
+</section>
+
+<section class="contact">
+  <div>
+    <form id="contact-form" novalidate>
+      <div class="form-row">
+        <div class="field"><label for="name">Imię i nazwisko</label><input type="text" id="name" name="name" placeholder="Jan Kowalski" autocomplete="name" required></div>
+        <div class="field"><label for="company">Nazwa firmy lub lokalu</label><input type="text" id="company" name="company" placeholder="Nazwa działalności" autocomplete="organization" required></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label for="phone">Telefon</label><input type="tel" id="phone" name="phone" placeholder="+48 600 000 000" autocomplete="tel" required></div>
+        <div class="field"><label for="email">Adres e-mail</label><input type="email" id="email" name="email" placeholder="jan@twojafirma.pl" autocomplete="email" required></div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="industry">Branża</label>
+          <select id="industry" name="industry">
+            <option value="">Wybierz z listy</option>
+            <option>Klub nocny / lokal rozrywkowy</option>
+            <option>Kasyno lub salon gier</option>
+            <option>Kantor kryptowalut</option>
+            <option>Sklep nocny / alkoholowy</option>
+            <option>Branża CBD i suplementów</option>
+            <option>Eventy i festiwale</option>
+            <option>Inna — opiszę w wiadomości</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="turnover">Szacowany miesięczny obrót</label>
+          <select id="turnover" name="turnover">
+            <option value="">Wybierz z listy</option>
+            <option>do 50 000 zł</option>
+            <option>50 000 – 200 000 zł</option>
+            <option>200 000 – 500 000 zł</option>
+            <option>powyżej 500 000 zł</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label for="message">Wiadomość</label><textarea id="message" name="message" rows="5" placeholder="Opisz krótko profil działalności, liczbę lokali oraz obecnie stosowane rozwiązanie płatnicze."></textarea></div>
+      <p class="form-consent">Przesyłając zgłoszenie, zgadzasz się na kontakt w sprawie przedstawienia oferty. Danych nie przekazujemy podmiotom trzecim.</p>
+      <button type="submit" class="btn btn-primary form-submit">Wyślij zgłoszenie</button>
+    </form>
+    <div id="form-success" class="success-box" role="status">
+      <div class="title">Dziękujemy za zgłoszenie</div>
+      <p>Wiadomość została przyjęta. Skontaktujemy się w ciągu 24 godzin w dni robocze z propozycją warunków dopasowaną do profilu Twojej działalności.</p>
+    </div>
+  </div>
+  <div>
+    <div class="info-box">
+      <div class="box-title">Dane kontaktowe</div>
+      <div class="info-rows">
+        <div><span class="k">Telefon</span><span class="ph">+48 XXX XXX XXX</span></div>
+        <div><span class="k">Adres e-mail</span><span class="ph">kontakt@[domena].pl</span></div>
+        <div><span class="k">Godziny pracy biura</span>Poniedziałek – piątek, 9:00–18:00</div>
+        <div><span class="k">Wsparcie techniczne</span>Całodobowo, 7 dni w tygodniu</div>
+        <div><span class="k">Siedziba</span><span class="ph">[Adres — do uzupełnienia]</span></div>
+      </div>
+    </div>
+    <div class="info-box">
+      <div class="box-title">Co się dzieje po zgłoszeniu</div>
+      <ul class="check-list">
+        <li><strong>Kontakt w ciągu 24 godzin</strong> — telefonicznie lub e-mailem, zgodnie z preferencją</li>
+        <li><strong>Krótka analiza profilu</strong> — ustalamy obrót, liczbę lokali i strukturę płatności</li>
+        <li><strong>Pisemna oferta</strong> — konkretna stawka prowizji i termin wdrożenia</li>
+        <li><strong>Bez zobowiązań</strong> — decyzję podejmujesz po zapoznaniu się z warunkami</li>
+      </ul>
+    </div>
+    <div class="image-slot">Zdjęcie biura / siedziby</div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Wolisz porozmawiać od razu?</h2>
+  <p>Zadzwoń w godzinach pracy biura — omówimy Twoją sytuację i wstępne warunki współpracy podczas jednej rozmowy.</p>
+  <div class="cta-actions">
+    <a data-nav="uslugi" class="btn btn-outline">Zobacz zakres usługi</a>
+  </div>
+  <div class="cta-meta">Telefon: <span class="ph">+48 XXX XXX XXX</span> · Poniedziałek – piątek, 9:00–18:00</div>
+</section>
+
+</div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">[NAZWA]</div>
+        <p class="footer-about">Terminale płatnicze i obsługa transakcji dla branż wysokiego ryzyka. Konkurencyjne stawki prowizji i wsparcie techniczne 24/7.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Strona</div>
+        <div class="footer-list">
+          <a data-nav="home">Strona główna</a>
+          <a data-nav="uslugi">Usługi</a>
+          <a data-nav="branze">Branże</a>
+          <a data-nav="o-nas">O nas</a>
+          <a data-nav="kontakt">Kontakt</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Kontakt</div>
+        <div class="footer-list">
+          <span class="ph">+48 XXX XXX XXX</span>
+          <span class="ph">kontakt@[domena].pl</span>
+          <a data-nav="kontakt">Formularz kontaktowy →</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Zgodność</div>
+        <div class="footer-list">
+          <span>PCI DSS Level 1</span>
+          <span>Regulamin</span>
+          <span>Polityka prywatności</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 [NAZWA]. Wszelkie prawa zastrzeżone.</span>
+      <span class="ph">[Miasto]</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var pages = ['home','uslugi','branze','o-nas','kontakt'];
+  var mainEl = document.querySelector('main');
+
+  function show(id){
+    if (pages.indexOf(id) === -1) id = 'home';
+    document.querySelectorAll('.page').forEach(function(p){
+      p.classList.toggle('is-active', p.id === 'page-' + id);
+    });
+    document.querySelectorAll('[data-nav]').forEach(function(a){
+      if (a.classList.contains('btn')) return;
+      a.classList.toggle('active', a.getAttribute('data-nav') === id);
+    });
+    var active = document.getElementById('page-' + id);
+    if (active && active.dataset.title) document.title = active.dataset.title;
+    mainEl.scrollTo && window.scrollTo({top:0, behavior:'auto'});
+  }
+
+  function go(id){
+    if (location.hash.slice(1) === id) { show(id); return; }
+    location.hash = id;
+  }
+
+  document.addEventListener('click', function(e){
+    var el = e.target.closest('[data-nav]');
+    if (!el) return;
+    e.preventDefault();
+    go(el.getAttribute('data-nav'));
+    closeMenu();
+  });
+
+  window.addEventListener('hashchange', function(){
+    show(location.hash.slice(1));
+  });
+
+  show(location.hash.slice(1) || 'home');
+
+  // Menu mobilne
+  var toggle = document.querySelector('.menu-toggle');
+  var nav = document.querySelector('.main-nav');
+  function setMenu(open){
+    nav.classList.toggle('open', open);
+    document.body.classList.toggle('nav-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? '✕' : '☰';
+  }
+  function closeMenu(){ setMenu(false); }
+  toggle.setAttribute('aria-expanded','false');
+  toggle.addEventListener('click', function(){ setMenu(!nav.classList.contains('open')); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeMenu(); });
+  window.addEventListener('resize', function(){ if (window.innerWidth > 940) closeMenu(); });
+
+  // Formularz kontaktowy — obsługa lokalna (bez backendu)
+  var form = document.getElementById('contact-form');
+  var success = document.getElementById('form-success');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    form.hidden = true;
+    success.classList.add('show');
+    success.setAttribute('tabindex','-1');
+    success.focus();
+    success.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+})();
+</script>
+</body>
+</html>
