@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TermiPay | Terminale płatnicze dla branż wysokiego ryzyka</title>
-<meta name="description" content="Wdrażamy i serwisujemy terminale płatnicze dla podmiotów z sektora wysokiego ryzyka. Konkurencyjne stawki prowizji, przejrzysta umowa i wsparcie techniczne 24/7.">
+<meta name="description" content="Wdrażamy i serwisujemy terminale płatnicze dla podmiotów z sektora wysokiego ryzyka. Konkurencyjne stawki prowizji, przejrzysta umowa i pomoc po wdrożeniu.">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -37,35 +37,19 @@
           <a href="uslugi.html" class="btn btn-outline">Poznaj ofertę</a>
         </div>
       </div>
-      <div class="pos" role="img" aria-label="Ilustracja: płatność zbliżeniowa kartą na terminalu">
-      <div class="pos-glow"></div>
-      <div class="pos-body">
-        <div class="pos-slot"></div>
-        <div class="pos-screen">
-          <div class="pos-view pos-pay">
-            <span class="pos-small">Do zapłaty</span>
-            <span class="pos-amount">150,00 zł</span>
-            <svg class="pos-waves" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M14 18a12 12 0 0 1 0 12"/><path d="M22 13a21 21 0 0 1 0 22"/><path d="M30 8a30 30 0 0 1 0 32"/></svg>
-            <span class="pos-small">Zbliż kartę</span>
-          </div>
-          <div class="pos-view pos-ok">
-            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="28"/><path d="M20 33l8 8 16-17"/></svg>
-            <span>Płatność przyjęta</span>
-          </div>
+      <div class="device">
+        <div class="device-glow"></div>
+        <div class="device-tilt">
+          <img src="img/pax-a920-pro.webp" width="687" height="406" alt="Terminal płatniczy PAX A920 Pro">
         </div>
-        <div class="pos-brand">TermiPay</div>
+        <div class="toast t1" aria-hidden="true"><i>✓</i><div><b>Płatność przyjęta</b><span>150,00 zł, zbliżeniowo</span></div></div>
+        <div class="toast t2" aria-hidden="true"><i>✓</i><div><b>Płatność przyjęta</b><span>89,00 zł, kartą</span></div></div>
       </div>
-      <div class="pos-card"><i></i><b>•••• 4821</b></div>
     </div>
-    </div>
-    <div class="stats stats-4">
+    <div class="stats stats-3">
       <div class="stat">
         <div class="value"><span class="accent"><span data-count="30">30</span>+</span></div>
         <div class="label">Obsługiwanych klubów nocnych</div>
-      </div>
-      <div class="stat">
-        <div class="value"><span class="accent">24/7</span></div>
-        <div class="label">Wsparcie techniczne</div>
       </div>
       <div class="stat">
         <div class="value">PCI&nbsp;DSS</div>
@@ -108,10 +92,9 @@
     </div>
     <div class="cell">
       <div class="n">02</div>
-      <div class="cell-title">Wsparcie techniczne 24/7</div>
+      <div class="cell-title">Pomoc po wdrożeniu</div>
       <div class="cell-desc">
-        Dedykowany opiekun klienta i całodobowa linia serwisowa. Odpowiadamy także
-        w nocy i w weekendy, wtedy gdy Twój lokal realnie pracuje.
+        Po uruchomieniu terminala nie zostajesz sam. Pomagamy w sprawach technicznych, rozliczeniach i reklamacjach.
       </div>
     </div>
     <div class="cell">
@@ -163,31 +146,29 @@
 </section>
 
 <!-- JAK TO DZIAŁA -->
-<section class="section section--bottom">
-  <div class="section-intro">
-    <div class="eyebrow">Jak to działa</div>
-    <h2>Od zgłoszenia do pierwszej transakcji</h2>
-  </div>
-  <div class="grid grid-4">
-    <div class="cell">
-      <div class="n">01</div>
-      <div class="cell-title">Zgłoszenie</div>
-      <div class="cell-desc">Wypełniasz krótki formularz i opisujesz profil działalności. Kontaktujemy się w ciągu 24 godzin.</div>
+<section class="scene" data-scene>
+  <div class="scene-pin">
+    <div>
+      <div class="eyebrow">Jak to działa</div>
+      <h2>Od zgłoszenia do pierwszej transakcji</h2>
+      <ol class="scene-steps">
+        <li data-step><b>Zgłoszenie</b><div class="more"><p>Wypełniasz krótki formularz i opisujesz profil działalności. Odpowiadamy w ciągu 24 godzin w dni robocze.</p></div></li>
+        <li data-step><b>Analiza i oferta</b><div class="more"><p>Weryfikujemy dokumenty, oceniamy profil ryzyka i przedstawiamy pisemną ofertę ze stawką prowizji.</p></div></li>
+        <li data-step><b>Wdrożenie</b><div class="more"><p>Dostarczamy terminal, konfigurujemy go na miejscu i integrujemy z Twoim systemem sprzedaży.</p></div></li>
+        <li data-step><b>Dalsza współpraca</b><div class="more"><p>Pomoc techniczna i okresowy przegląd warunków współpracy.</p></div></li>
+      </ol>
     </div>
-    <div class="cell">
-      <div class="n">02</div>
-      <div class="cell-title">Analiza i oferta</div>
-      <div class="cell-desc">Weryfikujemy dokumenty, oceniamy profil ryzyka i przedstawiamy pisemną ofertę ze stawką prowizji.</div>
-    </div>
-    <div class="cell">
-      <div class="n">03</div>
-      <div class="cell-title">Wdrożenie</div>
-      <div class="cell-desc">Dostarczamy terminal, konfigurujemy go na miejscu i integrujemy z Twoim systemem sprzedaży.</div>
-    </div>
-    <div class="cell">
-      <div class="n">04</div>
-      <div class="cell-title">Stała opieka</div>
-      <div class="cell-desc">Dedykowany opiekun, wsparcie techniczne 24/7 i okresowy przegląd warunków współpracy.</div>
+    <div class="scene-media">
+      <div class="device">
+        <div class="device-glow"></div>
+        <div class="device-tilt">
+          <img src="img/pax-a920-pro.webp" width="687" height="406" alt="" loading="lazy">
+        </div>
+      </div>
+        <div class="toast" data-step aria-hidden="true"><i>→</i><div><b>Zgłoszenie wysłane</b><span>Odpowiedź w 24 h w dni robocze</span></div></div>
+        <div class="toast" data-step aria-hidden="true"><i>✎</i><div><b>Oferta na piśmie</b><span>Wszystkie koszty przed umową</span></div></div>
+        <div class="toast" data-step aria-hidden="true"><i>✓</i><div><b>Terminal gotowy</b><span>Przyjmujesz płatności</span></div></div>
+        <div class="toast" data-step aria-hidden="true"><i>✓</i><div><b>Pomoc po wdrożeniu</b><span>Sprzęt, rozliczenia, reklamacje</span></div></div>
     </div>
   </div>
 </section>
@@ -197,14 +178,12 @@
   <div class="support-inner">
     <div>
       <div class="badge badge-teal">Wsparcie klienta</div>
-      <h2>Jesteśmy dostępni, gdy Twój biznes pracuje</h2>
+      <h2>Pomagamy także wtedy, gdy klient składa reklamację</h2>
       <p class="body-text">
-        Awaria terminala w środku nocy to utracony przychód. Dlatego nasze wsparcie
-        nie działa w godzinach biurowych, ale wtedy, gdy realnie go potrzebujesz: siedem dni w tygodniu, również w weekendy i święta.
+        Reklamacja lub chargeback to dokumenty, terminy i stres. Mówimy, co przygotować, i pomagamy przejść przez cały proces. Wspieramy Cię też, gdy problem dotyczy terminala.
       </p>
       <ul class="check-list">
-        <li><strong>Dedykowany opiekun klienta:</strong> jedna osoba znająca Twoją umowę i historię zgłoszeń</li>
-        <li><strong>Całodobowa linia serwisowa:</strong> kontakt telefoniczny bez automatycznych menu</li>
+        <li><strong>Pomoc techniczna:</strong> konfiguracja i rozwiązywanie problemów z terminalem</li>
         <li><strong>Terminal zastępczy:</strong> wysyłka urządzenia na czas naprawy</li>
         <li><strong>Pomoc przy reklamacjach:</strong> prowadzimy Cię przez reklamacje i sprawy chargeback od zgłoszenia do decyzji</li>
       </ul>
@@ -212,7 +191,7 @@
     <div class="flow" role="img" aria-label="Przebieg obsługi reklamacji: zgłoszenie, dokumenty, odpowiedź, decyzja">
       <div class="panel-label">Reklamacja krok po kroku</div>
       <ol>
-        <li><b>Zgłoszenie</b><span>Klient lub bank kwestionuje transakcję. Kontaktujesz się z opiekunem.</span></li>
+        <li><b>Zgłoszenie</b><span>Klient lub bank kwestionuje transakcję. Zgłaszasz to do nas.</span></li>
         <li><b>Dokumenty</b><span>Mówimy, co przygotować, i sprawdzamy komplet.</span></li>
         <li><b>Odpowiedź</b><span>Pomagamy ją napisać i złożyć w terminie.</span></li>
         <li><b>Decyzja</b><span>Informujemy o wyniku i dalszych krokach.</span></li>
@@ -265,7 +244,7 @@
         <div class="footer-brand">TermiPay</div>
         <p class="footer-about">
           Terminale płatnicze i obsługa transakcji dla branż wysokiego ryzyka.
-          Konkurencyjne stawki prowizji i wsparcie techniczne 24/7.
+          Konkurencyjne stawki prowizji i pomoc po wdrożeniu.
         </p>
       </div>
       <div>
