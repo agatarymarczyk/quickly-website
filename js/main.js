@@ -204,7 +204,11 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     track(function () {
       var r = p.getBoundingClientRect(), vh = window.innerHeight;
-      return clamp((vh * 0.88 - r.top) / (vh * 0.38 + r.height), 0, 1);
+      // Początek nigdy przed pierwszym ruchem, nawet gdy tekst od razu mieści się w oknie
+      var top = r.top + window.scrollY;
+      var start = Math.max(0, top - vh * 0.85);
+      var end = Math.max(start + 220, top + r.height - vh * 0.65);
+      return clamp((window.scrollY - start) / (end - start), 0, 1);
     }, function (v) {
       words.forEach(function (w, i) { w.classList.toggle('on', i < v * words.length); });
     });

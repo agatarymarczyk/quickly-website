@@ -468,8 +468,8 @@ footer{border-top:1px solid var(--line);padding:64px var(--pad-x) 28px}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .04em .2em;margin:-.12em -.04em -.2em}
 .w > span{display:inline-block;transform:translateY(125%);transition:transform .95s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 55ms)}
 .words-in .w > span{transform:none}
-.lit{opacity:.18;transition:opacity .35s}
-.lit.on{opacity:1}
+.lit{color:var(--violet-light);transition:color .35s}
+.lit.on{color:var(--text)}
 
 /* Płynne przejścia między podstronami (przeglądarki bez wsparcia je pomijają) */
 @media (prefers-reduced-motion:no-preference){
