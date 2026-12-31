@@ -44,4 +44,39 @@ document.addEventListener('DOMContentLoaded', function () {
       success.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   }
+
+  // Animacje przy przewijaniu
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = document.querySelectorAll(
+    '.section-intro, .cell, .stat, .split-text, .split-media, .support-inner > div, .story-step, .mission > *, .banner, .cta > *, .info-box'
+  );
+  var show = function (el) {
+    el.classList.add('in');
+    var num = el.querySelector('[data-count]');
+    if (!num || still) return;
+    var end = Number(num.dataset.count), start = performance.now();
+    requestAnimationFrame(function tick(now) {
+      var p = Math.min(Math.max((now - start) / 1200, 0), 1);
+      num.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(tick);
+    });
+  };
+
+  if (still || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        show(e.target);
+      });
+    }, { threshold: 0.12 });
+    items.forEach(function (el) {
+      var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+      el.style.setProperty('--d', (i % 4) * 90 + 'ms');
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+  }
 });

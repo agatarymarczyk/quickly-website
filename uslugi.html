@@ -3,18 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Usługi — [NAZWA]</title>
+<title>Usługi | TermiPay</title>
 <meta name="description" content="Terminal płatniczy stacjonarny dla branż wysokiego ryzyka: wdrożenie, integracja z systemem sprzedaży, konkurencyjna prowizja i wsparcie 24/7.">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <header class="site-header">
-  <a href="index.html" class="logo"><span class="ph">[NAZWA]</span></a>
+  <a href="index.html" class="logo">TermiPay</a>
   <button class="menu-toggle" aria-label="Menu" aria-controls="main-nav">☰</button>
   <nav class="main-nav" id="main-nav">
     <a href="index.html">Strona główna</a>
     <a href="uslugi.html" class="active">Usługi</a>
+    <a href="bramka.html">Bramka online</a>
     <a href="branze.html">Branże</a>
     <a href="o-nas.html">O nas</a>
     <a href="kontakt.html">Kontakt</a>
@@ -27,7 +28,7 @@
   <div class="eyebrow">Nasza usługa</div>
   <h1>Terminal płatniczy stacjonarny</h1>
   <p class="lead">
-    Kompletna obsługa płatności kartą w Twoim lokalu — od doboru urządzenia
+    Kompletna obsługa płatności kartą w Twoim lokalu: od doboru urządzenia
     i negocjacji stawki prowizji, przez wdrożenie na miejscu, aż po stały
     serwis techniczny dostępny całą dobę.
   </p>
@@ -38,9 +39,9 @@
   <div class="grid grid-3">
     <div class="cell">
       <div class="n">01</div>
-      <div class="cell-title">Konkurencyjna stawka prowizji</div>
+      <div class="cell-title">Najniższa dostępna stawka prowizyjna za transakcję na rynku</div>
       <div class="cell-desc">
-        Prowizja od <span class="ph">[X,XX]</span>% za transakcję, ustalana indywidualnie
+        Ustalana indywidualnie
         na podstawie obrotu i struktury płatności. Pełna kalkulacja przed podpisaniem umowy.
       </div>
     </div>
@@ -62,10 +63,9 @@
     </div>
     <div class="cell">
       <div class="n">04</div>
-      <div class="cell-title">Integracja z systemem sprzedaży</div>
+      <div class="cell-title">Wszystkie transakcje pod kontrolą</div>
       <div class="cell-desc">
-        Terminal łączymy z używanym w lokalu systemem POS i kasą fiskalną,
-        aby wyeliminować ręczne przepisywanie kwot.
+        Sprawdzaj płatności i generuj raporty w jednym miejscu. Nasza nowoczesna platforma pokazuje każdą transakcję, a dzięki prostej i intuicyjnej obsłudze szybko znajdziesz to, czego potrzebujesz. Zyskujesz pełną przejrzystość i zawsze wiesz, co dzieje się z płatnościami w Twojej firmie.
       </div>
     </div>
     <div class="cell">
@@ -90,16 +90,37 @@
 <!-- SPRZĘT -->
 <section class="split">
   <div class="split-media">
-    <div class="image-slot">Zdjęcie terminala płatniczego</div>
+    <!-- Ilustracja zastępcza: podmienić na zdjęcie PAX A920 Pro -->
+    <div class="pos" role="img" aria-label="Ilustracja: płatność zbliżeniowa kartą na terminalu">
+      <div class="pos-glow"></div>
+      <div class="pos-body">
+        <div class="pos-slot"></div>
+        <div class="pos-screen">
+          <div class="pos-view pos-pay">
+            <span class="pos-small">Do zapłaty</span>
+            <span class="pos-amount">150,00 zł</span>
+            <svg class="pos-waves" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M14 18a12 12 0 0 1 0 12"/><path d="M22 13a21 21 0 0 1 0 22"/><path d="M30 8a30 30 0 0 1 0 32"/></svg>
+            <span class="pos-small">Zbliż kartę</span>
+          </div>
+          <div class="pos-view pos-ok">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="28"/><path d="M20 33l8 8 16-17"/></svg>
+            <span>Płatność przyjęta</span>
+          </div>
+        </div>
+        <div class="pos-brand">TermiPay</div>
+      </div>
+      <div class="pos-card"><i></i><b>•••• 4821</b></div>
+    </div>
   </div>
   <div class="split-text">
     <div class="eyebrow">Sprzęt</div>
-    <h2>Zaprojektowany do pracy w trudnych warunkach</h2>
+    <h2>Terminale, na których możesz polegać</h2>
     <p class="body-text">
-      Kompaktowa obudowa odporna na wilgoć i przypadkowe zalanie, ekran czytelny
-      również przy słabym oświetleniu, wydajna bateria na całą zmianę i stabilna
-      transmisja danych przy dużym natężeniu ruchu. Urządzenie obsługuje płatności
-      zbliżeniowe, kartą chipową oraz portfele mobilne.
+      Przyjmuj płatności na PAX A920 Pro, nowoczesnym i niezawodnym terminalu
+      z systemem Android. Duży, responsywny ekran dotykowy 5,5" sprawia, że obsługa
+      jest wygodna i intuicyjna, a wbudowany aparat pozwala szybko skanować kody QR.
+      Bezpieczeństwo każdej transakcji potwierdza certyfikat PCI PTS, międzynarodowy
+      standard ochrony danych w terminalach płatniczych.
     </p>
     <a href="kontakt.html" class="link-arrow">Zapytaj o dostępne modele →</a>
   </div>
@@ -120,21 +141,25 @@
   </div>
   <div class="split-media">
     <div class="panel">
-      <div class="panel-label">Prowizja od transakcji</div>
-      <div class="panel-value">od <span class="accent"><span class="ph">[X,XX]</span>%</span></div>
-      <p class="panel-note">
-        Stawka ustalana indywidualnie po analizie profilu działalności.
-      </p>
+      <div class="panel-label">Opłata aktywacyjna</div>
+      <div class="panel-value"><span class="accent">0 zł</span></div>
+      <p class="panel-note">Płacisz dopiero, gdy zarabiasz.</p>
       <div class="panel-divider"></div>
       <ul class="check-list">
-        <li><strong>Opłata aktywacyjna</strong> — 0 zł</li>
-        <li><strong>Instalacja i szkolenie personelu</strong> — w cenie usługi</li>
-        <li><strong>Wsparcie techniczne 24/7</strong> — w cenie usługi</li>
-        <li><strong>Opłata za brak obrotu</strong> — nie pobieramy</li>
-        <li><strong>Kara za wypowiedzenie umowy</strong> — nie stosujemy</li>
+        <li><strong>Instalacja i szkolenie personelu:</strong> w cenie usługi</li>
+        <li><strong>Wsparcie techniczne 24/7:</strong> w cenie usługi</li>
+        <li><strong>Opłata za brak obrotu:</strong> nie pobieramy</li>
+        <li><strong>Kara za wypowiedzenie umowy:</strong> nie stosujemy</li>
       </ul>
     </div>
   </div>
+</section>
+
+<section class="section section--bottom">
+  <a class="banner" href="bramka.html">
+    <span><b>Sprzedajesz też w internecie?</b> Zobacz naszą bramkę płatniczą online.</span>
+    <span class="link-arrow">Bramka online →</span>
+  </a>
 </section>
 
 <section class="cta">
@@ -154,7 +179,7 @@
   <div class="footer-inner">
     <div class="footer-grid">
       <div>
-        <div class="footer-brand"><span class="ph">[NAZWA]</span></div>
+        <div class="footer-brand">TermiPay</div>
         <p class="footer-about">
           Terminale płatnicze i obsługa transakcji dla branż wysokiego ryzyka.
           Konkurencyjne stawki prowizji i wsparcie techniczne 24/7.
@@ -165,6 +190,7 @@
         <div class="footer-list">
           <a href="index.html">Strona główna</a>
           <a href="uslugi.html">Usługi</a>
+          <a href="bramka.html">Bramka online</a>
           <a href="branze.html">Branże</a>
           <a href="o-nas.html">O nas</a>
           <a href="kontakt.html">Kontakt</a>
@@ -188,8 +214,8 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 <span class="ph">[NAZWA]</span>. Wszelkie prawa zastrzeżone.</span>
-      <span class="ph">[Miasto]</span>
+      <span>© 2026 TermiPay. Wszelkie prawa zastrzeżone.</span>
+      Warszawa
     </div>
   </div>
 </footer>

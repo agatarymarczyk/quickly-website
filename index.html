@@ -3,18 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>[NAZWA] — Terminale płatnicze dla branż wysokiego ryzyka</title>
+<title>TermiPay | Terminale płatnicze dla branż wysokiego ryzyka</title>
 <meta name="description" content="Wdrażamy i serwisujemy terminale płatnicze dla podmiotów z sektora wysokiego ryzyka. Konkurencyjne stawki prowizji, przejrzysta umowa i wsparcie techniczne 24/7.">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <header class="site-header">
-  <a href="index.html" class="logo"><span class="ph">[NAZWA]</span></a>
+  <a href="index.html" class="logo">TermiPay</a>
   <button class="menu-toggle" aria-label="Menu" aria-controls="main-nav">☰</button>
   <nav class="main-nav" id="main-nav">
     <a href="index.html" class="active">Strona główna</a>
     <a href="uslugi.html">Usługi</a>
+    <a href="bramka.html">Bramka online</a>
     <a href="branze.html">Branże</a>
     <a href="o-nas.html">O nas</a>
     <a href="kontakt.html">Kontakt</a>
@@ -26,46 +27,71 @@
 <!-- HERO -->
 <section class="hero">
   <div class="hero-inner">
-    <div class="eyebrow">Obsługa płatności dla branż wysokiego ryzyka</div>
-    <h1>Płatności kartą tam, gdzie inni mówią <em>nie.</em></h1>
-    <p class="lead">
-      Dostarczamy, wdrażamy i serwisujemy terminale płatnicze dla przedsiębiorstw
-      klasyfikowanych jako wysokiego ryzyka. Konkurencyjne stawki prowizji,
-      umowa bez ukrytych opłat i wsparcie techniczne dostępne całą dobę.
-    </p>
-    <div class="hero-actions">
-      <a href="kontakt.html" class="btn btn-primary">Umów bezpłatną konsultację</a>
-      <a href="uslugi.html" class="btn btn-outline">Poznaj ofertę</a>
+    <div class="hero-top">
+      <div class="hero-copy">
+        <div class="eyebrow">Obsługa płatności dla branż wysokiego ryzyka</div>
+        <h1>Płatności kartą tam, gdzie inni mówią <em>nie.</em></h1>
+        <p class="lead">Ty rozwijasz firmę, my dbamy o płatności.</p>
+        <div class="hero-actions">
+          <a href="kontakt.html" class="btn btn-primary">Umów bezpłatną konsultację</a>
+          <a href="uslugi.html" class="btn btn-outline">Poznaj ofertę</a>
+        </div>
+      </div>
+      <div class="pos" role="img" aria-label="Ilustracja: płatność zbliżeniowa kartą na terminalu">
+      <div class="pos-glow"></div>
+      <div class="pos-body">
+        <div class="pos-slot"></div>
+        <div class="pos-screen">
+          <div class="pos-view pos-pay">
+            <span class="pos-small">Do zapłaty</span>
+            <span class="pos-amount">150,00 zł</span>
+            <svg class="pos-waves" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M14 18a12 12 0 0 1 0 12"/><path d="M22 13a21 21 0 0 1 0 22"/><path d="M30 8a30 30 0 0 1 0 32"/></svg>
+            <span class="pos-small">Zbliż kartę</span>
+          </div>
+          <div class="pos-view pos-ok">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="28"/><path d="M20 33l8 8 16-17"/></svg>
+            <span>Płatność przyjęta</span>
+          </div>
+        </div>
+        <div class="pos-brand">TermiPay</div>
+      </div>
+      <div class="pos-card"><i></i><b>•••• 4821</b></div>
     </div>
-    <div class="stats">
+    </div>
+    <div class="stats stats-4">
       <div class="stat">
-        <div class="value">od <span class="accent"><span class="ph">[X,XX]</span>%</span></div>
-        <div class="label">Prowizja od transakcji</div>
+        <div class="value"><span class="accent"><span data-count="30">30</span>+</span></div>
+        <div class="label">Obsługiwanych klubów nocnych</div>
       </div>
       <div class="stat">
         <div class="value"><span class="accent">24/7</span></div>
         <div class="label">Wsparcie techniczne</div>
       </div>
       <div class="stat">
+        <div class="value">PCI&nbsp;DSS</div>
+        <div class="label">Standard bezpieczeństwa</div>
+      </div>
+      <div class="stat">
         <div class="value">0 zł</div>
-        <div class="label">Opłat ukrytych w umowie</div>
+        <div class="label">Opłaty aktywacyjnej</div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="trust-bar">
-  <span>Zgodność z PCI DSS</span><span class="sep">·</span>
-  <span>Konkurencyjne stawki prowizji</span><span class="sep">·</span>
-  <span>Dedykowany opiekun klienta</span><span class="sep">·</span>
-  <span>Umowa bez ukrytych opłat</span>
+<div class="schemes" role="group" aria-label="Obsługiwane organizacje kartowe">
+  <span class="scheme s-visa">VISA</span>
+  <span class="scheme s-mc"><i></i>Mastercard</span>
+  <span class="scheme s-amex">American Express</span>
+  <span class="scheme s-jcb">JCB</span>
+  <span class="scheme s-up">UnionPay</span>
 </div>
 
 <!-- DLACZEGO MY -->
 <section class="section">
   <div class="section-intro">
     <div class="eyebrow">Dlaczego my</div>
-    <h2>Cztery powody, dla których warto z nami rozmawiać</h2>
+    <h2>Dlaczego przedsiębiorcy wybierają TermiPay</h2>
     <p class="body-text">
       Specjalizujemy się w segmencie, który większość dostawców omija. Dzięki temu
       rozumiemy realia Twojej działalności i potrafimy zaproponować warunki,
@@ -75,11 +101,9 @@
   <div class="grid grid-4">
     <div class="cell">
       <div class="n">01</div>
-      <div class="cell-title">Konkurencyjne stawki prowizji</div>
+      <div class="cell-title">Najniższa prowizja na rynku za transakcję</div>
       <div class="cell-desc">
-        Negocjujemy warunki indywidualnie dla każdego klienta. Prowizja od
-        <span class="ph">[X,XX]</span>% za transakcję, bez opłat za aktywację i bez
-        limitów obrotu ukrytych w regulaminie.
+        Negocjujemy warunki indywidualnie dla każdego klienta. Bez opłat za aktywację i bez limitów obrotu ukrytych w regulaminie.
       </div>
     </div>
     <div class="cell">
@@ -87,15 +111,14 @@
       <div class="cell-title">Wsparcie techniczne 24/7</div>
       <div class="cell-desc">
         Dedykowany opiekun klienta i całodobowa linia serwisowa. Odpowiadamy także
-        w nocy i w weekendy — wtedy, gdy Twój lokal realnie pracuje.
+        w nocy i w weekendy, wtedy gdy Twój lokal realnie pracuje.
       </div>
     </div>
     <div class="cell">
       <div class="n">03</div>
-      <div class="cell-title">Wdrożenie w kilka dni</div>
+      <div class="cell-title">Oferta od kilku acquirerów</div>
       <div class="cell-desc">
-        Krótka ścieżka decyzyjna i sprawna weryfikacja dokumentów. Od pierwszego
-        kontaktu do pierwszej transakcji mija zwykle kilka dni roboczych.
+        Nie ograniczamy się do jednego dostawcy. Dobieramy acquirera do Twojej branży, obrotu i sposobu przyjmowania płatności.
       </div>
     </div>
     <div class="cell">
@@ -118,24 +141,22 @@
       W sektorze wysokiego ryzyka standardem są wysokie narzuty i nieprzewidywalne
       opłaty dodatkowe. Pracujemy inaczej: przedstawiamy pełną kalkulację przed
       podpisaniem umowy, a stawkę ustalamy na podstawie realnego profilu Twojej
-      działalności — obrotu, średniej wartości transakcji i struktury płatności.
+      działalności: obrotu, średniej wartości transakcji i struktury płatności.
     </p>
     <a href="kontakt.html" class="link-arrow">Poproś o indywidualną kalkulację →</a>
   </div>
   <div class="split-media">
     <div class="panel">
-      <div class="panel-label">Prowizja od transakcji</div>
-      <div class="panel-value">od <span class="accent"><span class="ph">[X,XX]</span>%</span></div>
+      <div class="panel-label">Indywidualna kalkulacja</div>
+      <div class="panel-value">w <span class="accent">24 h</span></div>
       <p class="panel-note">
-        Stawka ustalana indywidualnie. Ostateczne warunki przedstawiamy
-        w pisemnej ofercie po analizie profilu działalności.
+        Stawkę dopasowujemy do branży, obrotu i średniej wartości transakcji.
       </p>
       <div class="panel-divider"></div>
       <ul class="check-list">
-        <li><strong>Bez opłaty aktywacyjnej</strong> — instalacja i konfiguracja w cenie usługi</li>
-        <li><strong>Rozliczenia w cyklu dobowym</strong> — środki na koncie następnego dnia roboczego</li>
-        <li><strong>Brak opłat za brak obrotu</strong> — nie płacisz w miesiącach niższej sprzedaży</li>
-        <li><strong>Jedna tabela opłat</strong> — bez kosztów dopisywanych w trakcie umowy</li>
+        <li><strong>Bez opłaty aktywacyjnej:</strong> instalacja i konfiguracja w cenie usługi</li>
+        <li><strong>Brak opłat za brak obrotu:</strong> nie płacisz w miesiącach niższej sprzedaży</li>
+        <li><strong>Jedna tabela opłat:</strong> bez kosztów dopisywanych w trakcie umowy</li>
       </ul>
     </div>
   </div>
@@ -179,21 +200,23 @@
       <h2>Jesteśmy dostępni, gdy Twój biznes pracuje</h2>
       <p class="body-text">
         Awaria terminala w środku nocy to utracony przychód. Dlatego nasze wsparcie
-        nie działa w godzinach biurowych, ale wtedy, gdy realnie go potrzebujesz —
-        siedem dni w tygodniu, również w weekendy i święta.
+        nie działa w godzinach biurowych, ale wtedy, gdy realnie go potrzebujesz: siedem dni w tygodniu, również w weekendy i święta.
       </p>
       <ul class="check-list">
-        <li><strong>Dedykowany opiekun klienta</strong> — jedna osoba znająca Twoją umowę i historię zgłoszeń</li>
-        <li><strong>Całodobowa linia serwisowa</strong> — kontakt telefoniczny bez automatycznych menu</li>
-        <li><strong>Terminal zastępczy</strong> — wysyłka urządzenia na czas naprawy</li>
-        <li><strong>Pomoc przy rozliczeniach</strong> — wsparcie w reklamacjach i sprawach chargeback</li>
+        <li><strong>Dedykowany opiekun klienta:</strong> jedna osoba znająca Twoją umowę i historię zgłoszeń</li>
+        <li><strong>Całodobowa linia serwisowa:</strong> kontakt telefoniczny bez automatycznych menu</li>
+        <li><strong>Terminal zastępczy:</strong> wysyłka urządzenia na czas naprawy</li>
+        <li><strong>Pomoc przy reklamacjach:</strong> prowadzimy Cię przez reklamacje i sprawy chargeback od zgłoszenia do decyzji</li>
       </ul>
     </div>
-    <div class="support-metrics">
-      <div class="m"><div class="mv">24/7</div><div class="ml">Dostępność linii serwisowej</div></div>
-      <div class="m"><div class="mv">1</div><div class="ml">Dedykowany opiekun klienta</div></div>
-      <div class="m"><div class="mv">7/7</div><div class="ml">Dni w tygodniu, także święta</div></div>
-      <div class="m"><div class="mv">PCI&nbsp;DSS</div><div class="ml">Standard bezpieczeństwa danych</div></div>
+    <div class="flow" role="img" aria-label="Przebieg obsługi reklamacji: zgłoszenie, dokumenty, odpowiedź, decyzja">
+      <div class="panel-label">Reklamacja krok po kroku</div>
+      <ol>
+        <li><b>Zgłoszenie</b><span>Klient lub bank kwestionuje transakcję. Kontaktujesz się z opiekunem.</span></li>
+        <li><b>Dokumenty</b><span>Mówimy, co przygotować, i sprawdzamy komplet.</span></li>
+        <li><b>Odpowiedź</b><span>Pomagamy ją napisać i złożyć w terminie.</span></li>
+        <li><b>Decyzja</b><span>Informujemy o wyniku i dalszych krokach.</span></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -201,13 +224,18 @@
 <!-- BRANŻE -->
 <section class="split">
   <div class="split-media">
-    <div class="image-slot">Zdjęcie wnętrza lokalu / klubu nocnego</div>
+    <div class="club" role="img" aria-label="Ilustracja: wnętrze klubu nocnego ze światłami scenicznymi">
+      <div class="club-beam b1"></div><div class="club-beam b2"></div><div class="club-beam b3"></div>
+      <div class="club-ball"></div>
+      <div class="club-eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="club-floor"></div>
+    </div>
   </div>
   <div class="split-text">
     <div class="eyebrow">Branże</div>
-    <h2>Zaczynamy od klubów nocnych</h2>
+    <h2>Znamy branże, których inni nie rozumieją</h2>
     <p class="body-text">
-      Znamy specyfikę pracy nocnej — zmienne natężenie ruchu, wysoki udział
+      Znamy specyfikę pracy nocnej: zmienne natężenie ruchu, wysoki udział
       płatności zbliżeniowych i personel zmianowy. Terminal i procedury obsługi
       dobieramy do tych warunków, a nie do uniwersalnego schematu.
       Sukcesywnie rozszerzamy ofertę o kolejne branże wysokiego ryzyka.
@@ -234,7 +262,7 @@
   <div class="footer-inner">
     <div class="footer-grid">
       <div>
-        <div class="footer-brand"><span class="ph">[NAZWA]</span></div>
+        <div class="footer-brand">TermiPay</div>
         <p class="footer-about">
           Terminale płatnicze i obsługa transakcji dla branż wysokiego ryzyka.
           Konkurencyjne stawki prowizji i wsparcie techniczne 24/7.
@@ -245,6 +273,7 @@
         <div class="footer-list">
           <a href="index.html">Strona główna</a>
           <a href="uslugi.html">Usługi</a>
+          <a href="bramka.html">Bramka online</a>
           <a href="branze.html">Branże</a>
           <a href="o-nas.html">O nas</a>
           <a href="kontakt.html">Kontakt</a>
@@ -268,8 +297,8 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 <span class="ph">[NAZWA]</span>. Wszelkie prawa zastrzeżone.</span>
-      <span class="ph">[Miasto]</span>
+      <span>© 2026 TermiPay. Wszelkie prawa zastrzeżone.</span>
+      Warszawa
     </div>
   </div>
 </footer>
